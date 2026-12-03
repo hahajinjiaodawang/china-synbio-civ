@@ -1,4 +1,4 @@
-# 中国合成生物学文明地图 · China SynBio Civ (v1.0)
+# 中国合成生物学地图 · China SynBio Civ (v1.0)
 
 **在线体验（Live）**：[https://hahajinjiaodawang.github.io/china-synbio-civ/](https://hahajinjiaodawang.github.io/china-synbio-civ/)  
 **开源仓库**：[https://github.com/hahajinjiaodawang/china-synbio-civ](https://github.com/hahajinjiaodawang/china-synbio-civ) · **正式版本**：[v1.0.0](https://github.com/hahajinjiaodawang/china-synbio-civ/releases/tag/v1.0.0)

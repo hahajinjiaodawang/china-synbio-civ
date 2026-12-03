@@ -73,7 +73,7 @@ function setLens(id) {
 function renderTopbar() {
   const m = state.mode;
   const ny = data.nation.yields[state.scope];
-  document.getElementById("brand-title").textContent = m === "civ" ? "中国合成生物文明" : "中国合成生物产业地图";
+  document.getElementById("brand-title").textContent = m === "civ" ? "中国合成生物" : "中国合成生物产业地图";
 
   // National yields
   const yEl = document.getElementById("yields");
