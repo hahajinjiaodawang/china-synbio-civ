@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>中国合成生物学文明地图 · China SynBio Civ</title>
+  <meta name="description" content="套用 usaciv 六边形策略地图方法，可视化中国合成生物学企业、大科学装置奇观、中试平台、糖源绿电禀赋与跨省研产商路。">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="topbar">
+    <div class="brand" id="btn-home" title="重置视角到中国全图">
+      <span class="brand-emblem" aria-hidden="true">🧬</span>
+      <div class="brand-titles">
+        <span class="brand-text" id="brand-title">中国合成生物文明</span>
+        <span class="brand-sub" id="brand-sub">China SynBio Civ · v1.0</span>
+      </div>
+    </div>
+
+    <div id="yields" class="yields" aria-label="全国汇总指标"></div>
+
+    <div class="controls-mid">
+      <div id="scope-switch" class="seg-group" role="radiogroup" aria-label="产业收录口径"></div>
+      <button id="btn-mode" class="mode-btn" title="切换文明战棋术语 / 真实产业指标"></button>
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="search" role="search">
+      <span class="search-ic" aria-hidden="true">🔍</span>
+      <input id="search-input" type="search" placeholder="搜索城市、企业、奇观、省份…" autocomplete="off" spellcheck="false">
+      <kbd class="search-kbd">/</kbd>
+      <div id="search-results" class="panel search-results" hidden></div>
+    </div>
+
+    <div class="tb-buttons">
+      <button id="btn-layers" class="btn" title="开关商路、奇观、中试平台与省界">图层 ▾</button>
+      <button id="btn-leaderboard" class="btn" title="全国城市与省域排行榜">榜单</button>
+      <button id="btn-pedia" class="btn" title="数据口径、来源与方法论典籍">典籍</button>
+    </div>
+  </header>
+
+  <canvas id="map" role="img" aria-label="中国合成生物学六边形策略地图"></canvas>
+
+  <div id="layers-pop" class="panel pop-menu" hidden></div>
+  <div id="tooltip" class="tooltip" hidden></div>
+  <aside id="detail-panel" class="panel detail-panel" hidden></aside>
+
+  <div id="lens-area">
+    <div id="lens-picker" class="panel lens-picker" hidden></div>
+    <div id="legend" class="panel legend" hidden></div>
+    <div id="lens-dock" class="panel lens-dock" role="toolbar" aria-label="专题透镜">
+      <div id="lens-quick" class="lens-quick"></div>
+      <button id="btn-lenses" class="lens-btn lens-more">全部透镜 ▾</button>
+    </div>
+  </div>
+
+  <div id="modal-overlay" class="modal" hidden>
+    <div class="modal-card panel" role="dialog" aria-modal="true">
+      <button id="modal-close" class="close icon-btn" aria-label="关闭">✕</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="loading">正在测绘中国合成生物学版图…</div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

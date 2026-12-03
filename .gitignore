@@ -1,0 +1,12 @@
+# Upstream reference archive (linked via README & THIRD_PARTY_LICENSES.md, not committed verbatim)
+reference/
+
+# Large raw elevation raster (6.8 MB; rebuildable via NOAA ERDDAP URL in pipeline/build.py)
+data/geo/etopo_china_s6.csv
+
+# OS & Python caches
+.DS_Store
+__pycache__/
+*.pyc
+*.pyo
+.venv/

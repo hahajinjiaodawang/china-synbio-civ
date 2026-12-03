@@ -1,0 +1,818 @@
+[
+  {
+    "id": "tib-cas-pilot",
+    "name": "中国科学院天津工业生物技术研究所生物制造中试平台",
+    "short": "天津工生所五星中试平台",
+    "type": "miit_pilot",
+    "level": "国家级(工信部首批五星)",
+    "city": "天津",
+    "province": "天津",
+    "district": "滨海新区空港经济区",
+    "lon": 117.405,
+    "lat": 39.122,
+    "max_reactor_kl": 10.0,
+    "focus_tracks": [
+      "enabling_campus",
+      "beauty_health_plaza",
+      "biomed_sanctuary"
+    ],
+    "highlights": "获评工信部首批最高“五星级”生物制造中试能力建设平台（全国仅5家），配备微型平行反应器至吨级智能发酵及膜分离纯化全套验证线",
+    "source_tag": "工信厅消费函〔2025〕534号 / 五星级平台名单"
+  },
+  {
+    "id": "bloomage-tj-pilot",
+    "name": "华熙生物科技（天津）合成生物中试成果转化平台",
+    "short": "华熙天津五星中试中心",
+    "type": "miit_pilot",
+    "level": "国家级(工信部首批五星)",
+    "city": "天津",
+    "province": "天津",
+    "district": "滨海新区南港工业区",
+    "lon": 117.592,
+    "lat": 38.745,
+    "max_reactor_kl": 20.0,
+    "focus_tracks": [
+      "beauty_health_plaza",
+      "biomed_sanctuary"
+    ],
+    "highlights": "获评工信部首批“五星级”生物制造中试平台，建有全球规模最大的64条柔性中试生产线，全面打通功能糖、麦角硫因、氨基酸类活性物量产瓶颈",
+    "source_tag": "工信厅消费函〔2025〕534号 / 五星级平台名单"
+  },
+  {
+    "id": "suzhou-womei-pilot",
+    "name": "苏州沃美生物有限公司生物制造中试平台",
+    "short": "苏州沃美五星中试平台",
+    "type": "miit_pilot",
+    "level": "国家级(工信部首批五星)",
+    "city": "苏州",
+    "province": "江苏",
+    "district": "吴中区生物医药产业园",
+    "lon": 120.532,
+    "lat": 31.258,
+    "max_reactor_kl": 5.0,
+    "focus_tracks": [
+      "biomed_sanctuary",
+      "enabling_campus"
+    ],
+    "highlights": "获评工信部首批“五星级”服务能力平台，专注无血清细胞培养基开发、真核细胞高密度悬浮培养、重组蛋白与病毒载体中试工艺放大",
+    "source_tag": "工信厅消费函〔2025〕534号 / 五星级平台名单"
+  },
+  {
+    "id": "truking-biopilot",
+    "name": "楚天科技生物制造核心装备与工艺验证中试平台",
+    "short": "楚天科技五星中试平台",
+    "type": "miit_pilot",
+    "level": "国家级(工信部首批五星)",
+    "city": "长沙",
+    "province": "湖南",
+    "district": "宁乡国家级经开区",
+    "lon": 112.585,
+    "lat": 28.274,
+    "max_reactor_kl": 15.0,
+    "focus_tracks": [
+      "enabling_campus",
+      "biomed_sanctuary"
+    ],
+    "highlights": "获评工信部首批“五星级”中试平台，依托国产制药与生物工程装备龙头，提供不锈钢/一次性生物反应器、层析纯化与冻干全流程自主装备中试服务",
+    "source_tag": "工信厅消费函〔2025〕534号 / 五星级平台名单"
+  },
+  {
+    "id": "henan-cgzh-pilot",
+    "name": "河南成果转化生物科技有限公司生物制造中试平台",
+    "short": "河南成果转化五星平台",
+    "type": "miit_pilot",
+    "level": "国家级(工信部首批五星)",
+    "city": "郑州",
+    "province": "河南",
+    "district": "郑州航空港经济综合实验区",
+    "lon": 113.845,
+    "lat": 34.568,
+    "max_reactor_kl": 20.0,
+    "focus_tracks": [
+      "biomaterial_forge",
+      "beauty_health_plaza",
+      "biomed_sanctuary"
+    ],
+    "highlights": "获评工信部首批“五星级”中试平台，辐射中原粮食主产区，提供微生物发酵工艺熟化、酶法催化转化及工业级分离提取公共中试服务",
+    "source_tag": "工信厅消费函〔2025〕534号 / 五星级平台名单"
+  },
+  {
+    "id": "tju-synbio-pilot",
+    "name": "天津大学合成生物前沿研究院生物制造中试平台",
+    "short": "天大合成生物中试平台",
+    "type": "miit_pilot",
+    "level": "国家级(工信部首批四星)",
+    "city": "天津",
+    "province": "天津",
+    "district": "津南区/武清联动",
+    "lon": 117.312,
+    "lat": 38.998,
+    "max_reactor_kl": 10.0,
+    "focus_tracks": [
+      "enabling_campus",
+      "biomaterial_forge",
+      "biomed_sanctuary"
+    ],
+    "highlights": "入选工信部首批（四星级）生物制造中试能力建设平台，覆盖人工基因组合成组装、高通量筛选至10吨级发酵放大全链条",
+    "source_tag": "工信厅消费函〔2025〕534号 / 工信部生物制造中试平台名单"
+  },
+  {
+    "id": "njnu-cz-pilot",
+    "name": "南京师范大学常州合成生物学产业研究院柔性中试平台",
+    "short": "南师大常州院中试基地",
+    "type": "miit_pilot",
+    "level": "国家级(工信部首批)",
+    "city": "常州",
+    "province": "江苏",
+    "district": "新北区薛家镇",
+    "lon": 119.918,
+    "lat": 31.868,
+    "max_reactor_kl": 20.0,
+    "focus_tracks": [
+      "beauty_health_plaza",
+      "enabling_campus"
+    ],
+    "highlights": "入选工信部首批生物制造中试平台，配置500L至20吨级共11套柔性发酵与下游提取装置，助推数十家长三角合成生物初创企业实现“5升到10吨”跨越",
+    "source_tag": "工信厅消费函〔2025〕534号 / 常州官方披露"
+  },
+  {
+    "id": "nanning-hanhe-pilot",
+    "name": "南宁汉和生物“AI+生物制造”开放中试平台",
+    "short": "汉和AI生物制造中试平台",
+    "type": "miit_pilot",
+    "level": "国家级(工信部首批四星)",
+    "city": "南宁",
+    "province": "广西",
+    "district": "南宁高新技术产业开发区",
+    "lon": 108.268,
+    "lat": 22.862,
+    "max_reactor_kl": 15.0,
+    "focus_tracks": [
+      "agri_green_grove",
+      "enabling_campus",
+      "biomaterial_forge"
+    ],
+    "highlights": "入选工信部首批四星级生物制造中试平台，融合AI智能发酵传感控制与广西甘蔗糖蜜原料优势，主攻农业微生物制剂、聚谷氨酸与生物基助剂放大",
+    "source_tag": "工信厅消费函〔2025〕534号 / 四星级平台报道"
+  },
+  {
+    "id": "moonbio-pilot",
+    "name": "慕恩生物功能菌株与微生物组生物制造中试平台",
+    "short": "慕恩生物四星中试平台",
+    "type": "miit_pilot",
+    "level": "国家级(工信部首批四星)",
+    "city": "广州",
+    "province": "广东",
+    "district": "黄埔区广州科学城/国际生物岛",
+    "lon": 113.485,
+    "lat": 23.162,
+    "max_reactor_kl": 10.0,
+    "focus_tracks": [
+      "agri_green_grove",
+      "beauty_health_plaza",
+      "biomed_sanctuary"
+    ],
+    "highlights": "入选工信部首批四星级代表平台，依托超35万株微生物菌种库，构建从厌氧活菌药物、生物农药到丝状真菌真菌蛋白的全链条中试放大体系",
+    "source_tag": "工信厅消费函〔2025〕534号 / 企业官方披露"
+  },
+  {
+    "id": "dalian-puruikang-pilot",
+    "name": "大连普瑞康植物底盘细胞开发与生物制造中试平台",
+    "short": "大连普瑞康植物细胞平台",
+    "type": "miit_pilot",
+    "level": "国家级(工信部首批四星)",
+    "city": "大连",
+    "province": "辽宁",
+    "district": "金普新区双D港",
+    "lon": 121.848,
+    "lat": 39.066,
+    "max_reactor_kl": 5.0,
+    "focus_tracks": [
+      "biomed_sanctuary",
+      "beauty_health_plaza",
+      "agri_green_grove"
+    ],
+    "highlights": "工信部首批植物底盘细胞新兴前沿领域四星级中试平台，实现红豆杉、雪莲、野山参等珍稀药用植物干细胞大规模气升式生物反应器培养量产",
+    "source_tag": "工信厅消费函〔2025〕534号 / 工信部新兴领域名单"
+  },
+  {
+    "id": "buct-qhd-pilot",
+    "name": "北京化工大学秦皇岛环渤海生物产业研究院中试平台",
+    "short": "北化秦皇岛生物化工平台",
+    "type": "miit_pilot",
+    "level": "国家级(工信部首批)",
+    "city": "秦皇岛",
+    "province": "河北",
+    "district": "经济技术开发区",
+    "lon": 119.518,
+    "lat": 39.926,
+    "max_reactor_kl": 15.0,
+    "focus_tracks": [
+      "biomaterial_forge",
+      "agri_green_grove"
+    ],
+    "highlights": "入选工信部首批生物化工领域中试平台，承接北京化工大学谭天伟院士团队绿色生物炼制、生物基增塑剂与农用生物高分子材料工程化验证",
+    "source_tag": "工信厅消费函〔2025〕534号"
+  },
+  {
+    "id": "vazyme-enzyme-pilot",
+    "name": "诺唯赞高性能酶制剂生物制造中试平台",
+    "short": "诺唯赞酶制剂中试平台",
+    "type": "miit_pilot",
+    "level": "国家级(工信部首批)",
+    "city": "南京",
+    "province": "江苏",
+    "district": "栖霞区南京经开区",
+    "lon": 118.895,
+    "lat": 32.146,
+    "max_reactor_kl": 10.0,
+    "focus_tracks": [
+      "enabling_campus",
+      "biomed_sanctuary"
+    ],
+    "highlights": "入选工信部首批酶制剂领域中试平台，覆盖AI酶改造筛选、mRNA疫苗原料酶、分子诊断核心酶及工业催化酶GMP级发酵纯化放大",
+    "source_tag": "工信厅消费函〔2025〕534号 / 诺唯赞官方公告"
+  },
+  {
+    "id": "enzymaster-ecoli-pilot",
+    "name": "弈柯莱生物合成生物绿色催化与营养配料中试平台",
+    "short": "弈柯莱上海中试平台",
+    "type": "miit_pilot",
+    "level": "国家级(工信部首批)",
+    "city": "上海",
+    "province": "上海",
+    "district": "闵行区紫竹/浦东联动",
+    "lon": 121.458,
+    "lat": 31.022,
+    "max_reactor_kl": 15.0,
+    "focus_tracks": [
+      "beauty_health_plaza",
+      "biomed_sanctuary",
+      "enabling_campus"
+    ],
+    "highlights": "入选工信部首批生物制造中试平台，专注莱鲍迪苷M甜菊糖苷、母乳低聚糖、NMN及西格列汀医药中间体的酶法级联与全细胞中试放大",
+    "source_tag": "工信厅消费函〔2025〕534号"
+  },
+  {
+    "id": "huaheng-ah-pilot",
+    "name": "安徽华恒生物氨基酸及生物基精细化学品中试平台",
+    "short": "华恒生物中试平台",
+    "type": "miit_pilot",
+    "level": "国家级(工信部首批)",
+    "city": "合肥",
+    "province": "安徽",
+    "district": "长丰县双凤经开区",
+    "lon": 117.258,
+    "lat": 31.968,
+    "max_reactor_kl": 30.0,
+    "focus_tracks": [
+      "biomaterial_forge",
+      "beauty_health_plaza"
+    ],
+    "highlights": "入选工信部首批中试平台，依托全球厌氧发酵丙氨酸领军工艺，支撑1,3-丙二醇、丁二酸、苹果酸及缬氨酸等生物基单体的快速工业化熟化",
+    "source_tag": "工信厅消费函〔2025〕534号"
+  },
+  {
+    "id": "cabio-wh-pilot",
+    "name": "嘉必优功能性脂质与营养素生物制造中试平台",
+    "short": "嘉必优光谷中试平台",
+    "type": "miit_pilot",
+    "level": "国家级(工信部首批)",
+    "city": "武汉",
+    "province": "湖北",
+    "district": "东湖高新区光谷生物城",
+    "lon": 114.478,
+    "lat": 30.468,
+    "max_reactor_kl": 20.0,
+    "focus_tracks": [
+      "beauty_health_plaza"
+    ],
+    "highlights": "入选工信部首批生物制造中试平台，深耕丝状真菌与裂殖壶菌高密度发酵，实现ARA、藻油DHA、燕窝酸(SA)及HMOs精准发酵工艺验证",
+    "source_tag": "工信厅消费函〔2025〕534号 / 湖北日报披露"
+  },
+  {
+    "id": "angel-yeast-pilot",
+    "name": "安琪酵母特种酵母底盘与合成生物制造中试平台",
+    "short": "安琪酵母中试平台",
+    "type": "miit_pilot",
+    "level": "国家级(工信部首批)",
+    "city": "宜昌",
+    "province": "湖北",
+    "district": "伍家岗区生物产业园",
+    "lon": 111.368,
+    "lat": 30.654,
+    "max_reactor_kl": 30.0,
+    "focus_tracks": [
+      "beauty_health_plaza",
+      "enabling_campus",
+      "biomaterial_forge"
+    ],
+    "highlights": "入选工信部首批生物制造中试平台，依托亚洲第一酵母龙头，围绕酿酒酵母与毕赤酵母底盘开发微生物替代蛋白、工业培养基酵母浸粉与PHA材料",
+    "source_tag": "工信厅消费函〔2025〕534号"
+  },
+  {
+    "id": "sdic-hailun-c2-pilot",
+    "name": "国投先进生物质燃料（海伦）木质纤维素转化中试平台",
+    "short": "国投海伦非粮生物质平台",
+    "type": "miit_pilot",
+    "level": "国家级(工信部首批)",
+    "city": "绥化",
+    "province": "黑龙江",
+    "district": "海伦市经开区",
+    "lon": 126.968,
+    "lat": 47.456,
+    "max_reactor_kl": 50.0,
+    "focus_tracks": [
+      "biomaterial_forge"
+    ],
+    "highlights": "入选工信部首批新原料利用领域中试平台，攻克东北玉米秸秆汽爆预处理、纤维素酶解共发酵五碳/六碳糖生产二代生物乙醇与绿色可持续航空燃料(SAF)",
+    "source_tag": "工信厅消费函〔2025〕534号"
+  },
+  {
+    "id": "niicb-sz-pilot",
+    "name": "国家生物制造产业创新中心光明中试放大及GMP平台",
+    "short": "深圳国创中心中试基地",
+    "type": "miit_pilot",
+    "level": "国家级产业创新中心核心基地",
+    "city": "深圳",
+    "province": "广东",
+    "district": "光明区新湖街道光明科学城",
+    "lon": 113.955,
+    "lat": 22.785,
+    "max_reactor_kl": 10.0,
+    "focus_tracks": [
+      "enabling_campus",
+      "biomed_sanctuary",
+      "biomaterial_forge"
+    ],
+    "highlights": "紧邻深圳合成生物大设施，构建“0到1设计—1到10中试”无缝衔接的自动化发酵优化、连续流分离纯化与医疗级GMP中试验证底座",
+    "source_tag": "国家生物制造产业创新中心官方披露"
+  },
+  {
+    "id": "sz-gm-ebic-weiguang",
+    "name": "深圳市工程生物产业创新中心及卫光生命科学园",
+    "short": "光明卫光生命科学园",
+    "type": "synbio_park",
+    "level": "国家级合成生物未来产业核心园",
+    "city": "深圳",
+    "province": "广东",
+    "district": "光明区新湖/光明街道",
+    "lon": 113.962,
+    "lat": 22.778,
+    "max_reactor_kl": 5.0,
+    "focus_tracks": [
+      "enabling_campus",
+      "biomaterial_forge",
+      "beauty_health_plaza",
+      "biomed_sanctuary"
+    ],
+    "highlights": "全国首创“楼上创新、楼下创业”综合体范式，配套高承重生物制造厂房、蒸汽与专业污水站，集聚全国近半数新锐合成生物融资企业",
+    "source_tag": "深圳市光明区合成生物产业政策披露"
+  },
+  {
+    "id": "sz-gm-yinxing",
+    "name": "深圳光明银星合成生物产业园",
+    "short": "光明银星合成生物园",
+    "type": "synbio_park",
+    "level": "市级首批合成生物专业示范园",
+    "city": "深圳",
+    "province": "广东",
+    "district": "光明区凤凰街道",
+    "lon": 113.936,
+    "lat": 22.748,
+    "max_reactor_kl": null,
+    "focus_tracks": [
+      "biomed_sanctuary",
+      "beauty_health_plaza",
+      "agri_green_grove"
+    ],
+    "highlights": "毗邻光明城高铁枢纽与中山大学深圳校区，按生物制造“工业上楼”高荷载、双回路供电与集中危废处理高标准定制的生命健康标杆园区",
+    "source_tag": "光明科学城产业载体目录"
+  },
+  {
+    "id": "sh-zhangjiang-synbio",
+    "name": "上海张江合成生物创新中心",
+    "short": "张江合成生物创新中心",
+    "type": "synbio_park",
+    "level": "上海市合成生物“一核两翼”创新核",
+    "city": "上海",
+    "province": "上海",
+    "district": "浦东新区张江科学城",
+    "lon": 121.615,
+    "lat": 31.204,
+    "max_reactor_kl": 2.0,
+    "focus_tracks": [
+      "enabling_campus",
+      "biomed_sanctuary"
+    ],
+    "highlights": "上海合成生物产业策源核心，汇聚AI蛋白质生成大模型、CRISPR基因编辑疗法、DNA合成仪研发及跨国药企开放式创新中心",
+    "source_tag": "上海市加快合成生物创新策源打造高端生物制造产业集群行动方案"
+  },
+  {
+    "id": "sh-jinshan-biomanuf",
+    "name": "上海湾区生物医药港暨金山合成生物制造基地",
+    "short": "上海金山生物制造基地",
+    "type": "synbio_park",
+    "level": "上海市合成生物“一核两翼”南翼基地",
+    "city": "上海",
+    "province": "上海",
+    "district": "金山区湾区科创城/碳谷绿湾",
+    "lon": 121.332,
+    "lat": 30.768,
+    "max_reactor_kl": 20.0,
+    "focus_tracks": [
+      "biomaterial_forge",
+      "biomed_sanctuary",
+      "beauty_health_plaza"
+    ],
+    "highlights": "依托碳谷绿湾化工级环评指标、集中蒸汽与临海排海工程优势，成为上海稀缺的可承接大规模生物发酵与化学-酶法合成商业化落地基地",
+    "source_tag": "上海市经信委合成生物特色园区披露"
+  },
+  {
+    "id": "sh-baoshan-synbio",
+    "name": "上海宝山合成生物产业园（南大智慧城/北上海生物医药园）",
+    "short": "上海宝山合成生物园",
+    "type": "synbio_park",
+    "level": "上海市合成生物“一核两翼”北翼园区",
+    "city": "上海",
+    "province": "上海",
+    "district": "宝山区南大/罗店工业园",
+    "lon": 121.385,
+    "lat": 31.392,
+    "max_reactor_kl": 5.0,
+    "focus_tracks": [
+      "beauty_health_plaza",
+      "biomed_sanctuary",
+      "biomaterial_forge"
+    ],
+    "highlights": "聚焦高附加值美妆个护活性原料、高端疫苗大分子、绿色精细化学品转化及合成生物示范应用场景开放",
+    "source_tag": "上海市经信委合成生物特色园区披露"
+  },
+  {
+    "id": "tj-wuqing-biovalley",
+    "name": "天津武清开发区京津冀“生物制造谷”",
+    "short": "天津武清生物制造谷",
+    "type": "synbio_park",
+    "level": "国家级经开区重点先导产业园",
+    "city": "天津",
+    "province": "天津",
+    "district": "武清区武清开发区",
+    "lon": 117.028,
+    "lat": 39.396,
+    "max_reactor_kl": 15.0,
+    "focus_tracks": [
+      "beauty_health_plaza",
+      "enabling_campus"
+    ],
+    "highlights": "地处京津走廊黄金节点，联动清北中科院与天津工生所双城研发资源，聚集元一生物（虾青素）等一批合成生物CRDMO及中试制造企业",
+    "source_tag": "天津市生物制造产业发展行动方案"
+  },
+  {
+    "id": "tj-binhai-synbio",
+    "name": "天津滨海保税区（空港）合成生物创新产业园",
+    "short": "天津空港合成生物园",
+    "type": "synbio_park",
+    "level": "国家级技术创新中心核心承载园",
+    "city": "天津",
+    "province": "天津",
+    "district": "滨海新区空港经济区",
+    "lon": 117.412,
+    "lat": 39.118,
+    "max_reactor_kl": 10.0,
+    "focus_tracks": [
+      "enabling_campus",
+      "biomaterial_forge",
+      "beauty_health_plaza"
+    ],
+    "highlights": "环绕国家合成生物技术创新中心与天津工生所建设，就地转化人工淀粉、非粮生物制造与绿色酶催化项目，形成“研究所+专业园”紧密生态",
+    "source_tag": "天津港保税区官方披露"
+  },
+  {
+    "id": "cz-xinbei-synbio",
+    "name": "常州长三角合成生物产业创新园",
+    "short": "常州新北合成生物园",
+    "type": "synbio_park",
+    "level": "常州“一城三园”核心先导园",
+    "city": "常州",
+    "province": "江苏",
+    "district": "新北区薛家生命健康产业园",
+    "lon": 119.912,
+    "lat": 31.864,
+    "max_reactor_kl": 20.0,
+    "focus_tracks": [
+      "beauty_health_plaza",
+      "biomaterial_forge"
+    ],
+    "highlights": "常州发力合成生物未来产业的旗舰载体，依托南师大常州院20吨级公共中试基地与百亿产业基金，集聚脂禾、昊禾、峪兰等大批创新企业",
+    "source_tag": "常州市推进合成生物产业发展行动方案"
+  },
+  {
+    "id": "cz-jintan-synbio",
+    "name": "常州金坛合成生物产业园（华罗庚科创城）",
+    "short": "常州金坛合成生物园",
+    "type": "synbio_park",
+    "level": "常州“一城三园”规模智造基地",
+    "city": "常州",
+    "province": "江苏",
+    "district": "金坛区金坛经济开发区",
+    "lon": 119.622,
+    "lat": 31.738,
+    "max_reactor_kl": 30.0,
+    "focus_tracks": [
+      "beauty_health_plaza",
+      "enabling_campus",
+      "biomaterial_forge"
+    ],
+    "highlights": "引入华大工程生物学长荡湖研究所高通量基因合成平台，培育出重组胶原蛋白领军企业创健医疗（30吨级发酵产能），实现研发中试量产一体化",
+    "source_tag": "常州市金坛区合成生物产业规划"
+  },
+  {
+    "id": "sz-biobay-synbio",
+    "name": "苏州工业园区 BioBAY 合成生物创新产业集群",
+    "short": "苏州BioBAY合成生物园",
+    "type": "synbio_park",
+    "level": "国家级生物医药与未来产业标杆园",
+    "city": "苏州",
+    "province": "江苏",
+    "district": "苏州工业园区独墅湖科教创新区",
+    "lon": 120.732,
+    "lat": 31.262,
+    "max_reactor_kl": 10.0,
+    "focus_tracks": [
+      "biomed_sanctuary",
+      "enabling_campus",
+      "biomaterial_forge"
+    ],
+    "highlights": "依托中国顶级生物医药生态与自贸区生物材料通关便利，集聚引航生物、百葵锐、擎科/金唯智基因合成等底层工具及高端合成生物企业",
+    "source_tag": "苏州生物医药产业园(BioBAY)官方披露"
+  },
+  {
+    "id": "wx-future-food-park",
+    "name": "无锡高新区合成生物与未来食品科技产业园",
+    "short": "无锡未来食品与合生园",
+    "type": "synbio_park",
+    "level": "江苏省未来产业先导区核心载体",
+    "city": "无锡",
+    "province": "江苏",
+    "district": "新吴区（无锡高新区）/太湖湾",
+    "lon": 120.382,
+    "lat": 31.508,
+    "max_reactor_kl": 15.0,
+    "focus_tracks": [
+      "beauty_health_plaza",
+      "enabling_campus"
+    ],
+    "highlights": "紧扣江南大学食品科学与发酵工程全球顶尖资源，建有特殊食品技术创新中心与精准发酵中试线，领跑人造乳蛋白、HMOs与功能营养配料赛道",
+    "source_tag": "无锡市合成生物产业发展三年行动计划"
+  },
+  {
+    "id": "hz-qiantang-synbio",
+    "name": "杭州医药港（钱塘）合成生物园暨萧山传化生物制造港",
+    "short": "杭州钱塘传化合生集群",
+    "type": "synbio_park",
+    "level": "浙江省合成生物未来产业先导区",
+    "city": "杭州",
+    "province": "浙江",
+    "district": "钱塘区/萧山区科技城联动",
+    "lon": 120.365,
+    "lat": 30.308,
+    "max_reactor_kl": 20.0,
+    "focus_tracks": [
+      "biomaterial_forge",
+      "biomed_sanctuary",
+      "enabling_campus"
+    ],
+    "highlights": "串联浙大杭州科创中心iBioFoundry、西湖大学源头成果与萧山传化科技城生物制造中试产业园，形成浙江规模最大的BT-IT智造走廊",
+    "source_tag": "浙江省及杭州市合成生物产业政策披露"
+  },
+  {
+    "id": "bj-changping-synbio",
+    "name": "北京昌平生命谷合成生物制造转化加速中心及产业园",
+    "short": "北京昌平合成生物加速园",
+    "type": "synbio_park",
+    "level": "北京市合成生物制造创新策源核心区",
+    "city": "北京",
+    "province": "北京",
+    "district": "昌平区中关村生命科学园",
+    "lon": 116.286,
+    "lat": 40.095,
+    "max_reactor_kl": 5.0,
+    "focus_tracks": [
+      "enabling_campus",
+      "biomed_sanctuary",
+      "biomaterial_forge"
+    ],
+    "highlights": "联合丹纳赫、中科院过程工程所打造高通量菌株构建筛选、质谱表征与医用生物材料共性技术平台，承接首都顶尖高校原始创新落地",
+    "source_tag": "北京市合成生物制造产业发展行动计划"
+  },
+  {
+    "id": "bj-yizhuang-biopark",
+    "name": "北京亦庄生物医药园暨高端生物制造基地",
+    "short": "北京亦庄生物制造基地",
+    "type": "synbio_park",
+    "level": "国家级经开区生物制造主阵地",
+    "city": "北京",
+    "province": "北京",
+    "district": "大兴区北京经济技术开发区",
+    "lon": 116.548,
+    "lat": 39.792,
+    "max_reactor_kl": 15.0,
+    "focus_tracks": [
+      "biomed_sanctuary",
+      "biomaterial_forge"
+    ],
+    "highlights": "与昌平形成北京生物制造“南北联动”，聚集微构工场研发与数字化中试中心、昭衍生物工信部首批中试平台及多家重组疫苗/蛋白龙头",
+    "source_tag": "北京经济技术开发区生物制造产业规划"
+  },
+  {
+    "id": "wh-biolake-synbio",
+    "name": "武汉国家生物产业基地（光谷生物城）合成生物园",
+    "short": "武汉光谷生物城",
+    "type": "synbio_park",
+    "level": "国家级生物产业基地",
+    "city": "武汉",
+    "province": "湖北",
+    "district": "东湖新技术开发区九峰街道",
+    "lon": 114.482,
+    "lat": 30.474,
+    "max_reactor_kl": 20.0,
+    "focus_tracks": [
+      "beauty_health_plaza",
+      "biomed_sanctuary",
+      "agri_green_grove"
+    ],
+    "highlights": "华中地区综合实力第一的生物医药与生物制造高地，培育出禾元生物（植物水稻源重组人血清白蛋白）、嘉必优、蔚蓝酶工程等标杆力量",
+    "source_tag": "武汉东湖高新区光谷生物城官方披露"
+  },
+  {
+    "id": "cd-wenjiang-biomanuf",
+    "name": "成都医学城（温江）与天府国际生物城生物制造园",
+    "short": "成都温江生物制造园",
+    "type": "synbio_park",
+    "level": "西部生物经济核心先导区",
+    "city": "成都",
+    "province": "四川",
+    "district": "温江区成都医学城",
+    "lon": 103.828,
+    "lat": 30.706,
+    "max_reactor_kl": 15.0,
+    "focus_tracks": [
+      "biomed_sanctuary",
+      "beauty_health_plaza"
+    ],
+    "highlights": "成渝双城经济圈生物制造旗舰园区，依托川宁生物上海/成都联创体系、科伦博泰及四川大学华西医工交叉资源，辐射西南绿色医药制造",
+    "source_tag": "成都市生物制造产业发展规划"
+  },
+  {
+    "id": "sx-taiyuan-synbio-park",
+    "name": "山西转型综改区“山西合成生物产业生态园”",
+    "short": "山西合成生物产业生态园",
+    "type": "ferment_heartland_park",
+    "level": "省级重大战略千亿级生物基园区",
+    "city": "太原",
+    "province": "山西",
+    "district": "阳曲工业园区（山西综改示范区）",
+    "lon": 112.632,
+    "lat": 38.058,
+    "max_reactor_kl": 500.0,
+    "focus_tracks": [
+      "biomaterial_forge"
+    ],
+    "highlights": "全球规模罕见的万吨至百万吨级合成生物材料重工业基地，以凯赛生物为链主规模化量产生物基戊二胺、生物基聚酰胺尼龙及秸秆糖化利用",
+    "source_tag": "山西省政府重大转型项目 / 凯赛生物公告"
+  },
+  {
+    "id": "ah-bengbu-biobased",
+    "name": "安徽蚌埠国家生物基新材料产业基地",
+    "short": "蚌埠生物基材料产业园",
+    "type": "ferment_heartland_park",
+    "level": "国家级新型工业化生物基示范基地",
+    "city": "蚌埠",
+    "province": "安徽",
+    "district": "固镇经开区/禹会区",
+    "lon": 117.318,
+    "lat": 33.156,
+    "max_reactor_kl": 300.0,
+    "focus_tracks": [
+      "biomaterial_forge",
+      "beauty_health_plaza"
+    ],
+    "highlights": "以丰原集团等为龙头，贯通玉米与农林秸秆糖化、乳酸发酵、丙交酯纯化至30万吨级聚乳酸(PLA)生物可降解纤维与塑料全产业链",
+    "source_tag": "国家发展改革委生物基材料产业集群披露"
+  },
+  {
+    "id": "sd-dezhou-functionalsugar",
+    "name": "山东禹城“中国功能糖城”生物制造产业园",
+    "short": "德州禹城中国功能糖城",
+    "type": "ferment_heartland_park",
+    "level": "国家级特色生物制造产业集群",
+    "city": "德州",
+    "province": "山东",
+    "district": "禹城市国家高新区",
+    "lon": 116.648,
+    "lat": 36.938,
+    "max_reactor_kl": 200.0,
+    "focus_tracks": [
+      "beauty_health_plaza",
+      "enabling_campus"
+    ],
+    "highlights": "国内市场占有率超70%的功能糖与健康代糖发酵重镇，集聚保龄宝、百龙创园、福田药业三大上市/龙头企业，加速阿洛酮糖与HMOs合成生物换代",
+    "source_tag": "工信部中小企业特色产业集群 / 山东省生物制造规划"
+  },
+  {
+    "id": "sd-jinan-biovalley",
+    "name": "山东济南高新区“世界透明质酸谷”及生物发酵集群",
+    "short": "济南世界透明质酸谷",
+    "type": "ferment_heartland_park",
+    "level": "省级医美与微生物多糖旗舰产业园",
+    "city": "济南",
+    "province": "山东",
+    "district": "济南高新区生命科学城",
+    "lon": 117.228,
+    "lat": 36.685,
+    "max_reactor_kl": 100.0,
+    "focus_tracks": [
+      "beauty_health_plaza",
+      "biomed_sanctuary"
+    ],
+    "highlights": "依托华熙生物全球总部基地、福瑞达生物及齐鲁制药大规模发酵集群，占据全球超75%透明质酸原料产能并向重组胶原、依克多因全品类扩张",
+    "source_tag": "济南高新区世界透明质酸谷规划披露"
+  },
+  {
+    "id": "nm-tongliao-ferment",
+    "name": "内蒙古通辽玉米生物科技与合成生物发酵产业园",
+    "short": "通辽生物发酵产业园",
+    "type": "ferment_heartland_park",
+    "level": "全球级氨基酸与大宗生物发酵基地",
+    "city": "通辽",
+    "province": "内蒙古",
+    "district": "科尔沁区通辽经济技术开发区",
+    "lon": 122.318,
+    "lat": 43.626,
+    "max_reactor_kl": 500.0,
+    "focus_tracks": [
+      "beauty_health_plaza",
+      "agri_green_grove",
+      "biomaterial_forge"
+    ],
+    "highlights": "雄踞世界黄金玉米带与风光绿电富集区，梅花生物核心巨型工厂所在地，通过合成生物高产菌株迭代输出百万吨级赖氨酸、苏氨酸与黄原胶",
+    "source_tag": "内蒙古自治区生物制造产业集群披露"
+  },
+  {
+    "id": "nm-chifeng-ferment",
+    "name": "内蒙古赤峰高新区绿色生物发酵与原料药基地",
+    "short": "赤峰生物发酵产业园",
+    "type": "ferment_heartland_park",
+    "level": "国家级大宗发酵与合成生物量产腹地",
+    "city": "赤峰",
+    "province": "内蒙古",
+    "district": "元宝山区赤峰高新区东山园",
+    "lon": 119.058,
+    "lat": 42.275,
+    "max_reactor_kl": 500.0,
+    "focus_tracks": [
+      "beauty_health_plaza",
+      "biomed_sanctuary",
+      "biomaterial_forge"
+    ],
+    "highlights": "汇聚伊品生物、赤峰制药等大型发酵龙头，拥有数百立方米巨型发酵罐群及充足玉米淀粉糖源，成为京津冀合成生物创新菌株万吨级放大优选地",
+    "source_tag": "赤峰高新技术产业开发区官方披露"
+  },
+  {
+    "id": "xj-yili-chuangning",
+    "name": "新疆伊犁霍尔果斯经开区伊宁生物制造产业园",
+    "short": "伊犁川宁绿色发酵基地",
+    "type": "ferment_heartland_park",
+    "level": "世界级医药中间体与合成生物量产基地",
+    "city": "伊宁",
+    "province": "新疆",
+    "district": "伊宁市巴彦岱工业园",
+    "lon": 81.242,
+    "lat": 43.938,
+    "max_reactor_kl": 500.0,
+    "focus_tracks": [
+      "biomed_sanctuary",
+      "beauty_health_plaza"
+    ],
+    "highlights": "川宁生物万吨级超级发酵工厂所在地，拥有单罐500立方米全球顶尖抗生素发酵规模，并成功实现红没药醇、5-羟基色氨酸、麦角硫因商业化吨级交付",
+    "source_tag": "川宁生物年报 / 新疆伊犁产业园区披露"
+  },
+  {
+    "id": "xj-wusu-biobased",
+    "name": "新疆乌苏工业园生物基新材料制造基地",
+    "short": "新疆乌苏生物基材料园",
+    "type": "ferment_heartland_park",
+    "level": "国家级生物基聚酰胺核心制造基地",
+    "city": "乌苏",
+    "province": "新疆",
+    "district": "塔城地区乌苏工业园区",
+    "lon": 84.625,
+    "lat": 44.458,
+    "max_reactor_kl": 300.0,
+    "focus_tracks": [
+      "biomaterial_forge"
+    ],
+    "highlights": "凯赛生物西北核心量产基地，依托北疆玉米原料与能源成本优势，大规模工业化生产生物法长链二元酸、生物基戊二胺及泰纶生物基聚酰胺",
+    "source_tag": "凯赛生物公告 / 新疆乌苏园区披露"
+  }
+]
