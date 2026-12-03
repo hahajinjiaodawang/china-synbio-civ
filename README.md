@@ -1,5 +1,8 @@
 # 中国合成生物学文明地图 · China SynBio Civ (v1.0)
 
+**在线体验（Live）**：[https://hahajinjiaodawang.github.io/china-synbio-civ/](https://hahajinjiaodawang.github.io/china-synbio-civ/)  
+**开源仓库**：[https://github.com/hahajinjiaodawang/china-synbio-civ](https://github.com/hahajinjiaodawang/china-synbio-civ) · **正式版本**：[v1.0.0](https://github.com/hahajinjiaodawang/china-synbio-civ/releases/tag/v1.0.0)
+
 基于 **Andrej Karpathy** 开源项目 **[usaciv](https://karpathy.ai/usaciv/)**（MIT License）的方法论与六边形网格架构，将中国境内（含大陆 31 省市区、香港、澳门、台湾省及南海诸岛附图）截至 2026 年 12 月的合成生物学与生物制造产业数据可视化为一座可交互的 4X 策略地图。
 
 ## 核心特性（v1.0）
