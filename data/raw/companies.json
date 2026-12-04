@@ -2712,6 +2712,70 @@
     "source_tag": "安徽省发改委生物基新材料基地资料/公司官网"
   },
   {
+    "id": "jinxiang-biochem-hz",
+    "name": "金象生化(杭州研发中心)",
+    "full_name": "黑龙江金象生化有限责任公司(象屿生化) · 杭州研发中心",
+    "tier": "biomanuf_leader",
+    "founded_year": 2013,
+    "hq_city": "杭州",
+    "hq_province": "浙江",
+    "hq_district_or_park": "杭州研发中心(合成生物与代谢工程研发协同基地)",
+    "hq_lon": 120.211,
+    "hq_lat": 30.246,
+    "sub_tracks": [
+      "amino_ferment_zone",
+      "biomaterial_forge"
+    ],
+    "core_products": [
+      "苏氨酸",
+      "色氨酸",
+      "赖氨酸",
+      "缬氨酸",
+      "结晶葡萄糖与生物基原料"
+    ],
+    "chassis_or_tech": "玉米全产业链生物发酵 + 杭州合成生物与代谢工程研发协同",
+    "funding_stage": "世界500强厦门象屿集团旗下",
+    "listed_ticker": null,
+    "capital_rmb_100m": 120.0,
+    "capital_estimated": true,
+    "fermentation_tonnage_kt": 1200.0,
+    "production_bases": [
+      {
+        "city": "绥化",
+        "province": "黑龙江",
+        "county_or_zone": "绥化象屿金谷生化产业园",
+        "lon": 126.969,
+        "lat": 46.654,
+        "products": "苏氨酸、色氨酸、赖氨酸、结晶葡萄糖大型生物发酵基地",
+        "capacity_kt": 500.0,
+        "status": "已投产"
+      },
+      {
+        "city": "佳木斯(富锦)",
+        "province": "黑龙江",
+        "county_or_zone": "富锦象屿金谷生化产业园",
+        "lon": 132.037,
+        "lat": 47.251,
+        "products": "玉米深加工、淀粉糖源与生物制造基地",
+        "capacity_kt": 400.0,
+        "status": "已投产"
+      },
+      {
+        "city": "黑河(北安)",
+        "province": "黑龙江",
+        "county_or_zone": "北安象屿金谷生化产业园",
+        "lon": 126.509,
+        "lat": 48.245,
+        "products": "国家级绿色供应链玉米深加工与生物发酵基地",
+        "capacity_kt": 300.0,
+        "status": "已投产"
+      }
+    ],
+    "note": "【十五五·生物制造龙头】厦门象屿集团旗下玉米生物制造巨头（年加工玉米350万吨级，总部哈尔滨），在杭州设立合成生物与代谢工程研发中心，形成“杭州前沿研发 ➔ 黑龙江黄金玉米带（绥化/富锦/北安）万吨级发酵”典范",
+    "confidence": "verified",
+    "source_tag": "象屿生化官网/用户补充核验"
+  },
+  {
     "id": "cofco-biotech",
     "name": "中粮科技",
     "full_name": "中粮生物科技股份有限公司",
