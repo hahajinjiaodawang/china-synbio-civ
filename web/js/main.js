@@ -14,9 +14,11 @@ const QUICK_LENSES = ["density", "capital", "track", "capacity", "feedstock", "p
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const fmtNum = (v, unit = "") => (v == null ? "—" : `${Number(v).toLocaleString("zh-CN", { maximumFractionDigits: 1 })}${unit ? " " + unit : ""}`);
 
+const DATA_VER = "1.1.1";
+
 async function loadAll() {
   const names = ["world", "inset", "cities", "provinces", "companies", "sites", "trade", "nation", "lenses", "sources"];
-  const res = await Promise.all(names.map((n) => fetch(`data/${n}.json`).then((r) => r.json())));
+  const res = await Promise.all(names.map((n) => fetch(`data/${n}.json?v=${DATA_VER}`, { cache: "no-cache" }).then((r) => r.json())));
   return Object.fromEntries(names.map((n, i) => [n, res[i]]));
 }
 
