@@ -2742,6 +2742,16 @@
     "fermentation_tonnage_kt": 910.0,
     "production_bases": [
       {
+        "city": "哈尔滨",
+        "province": "黑龙江",
+        "county_or_zone": "哈尔滨新区（象屿生化管理总部 / 象柏生物研发中心）",
+        "lon": 126.563,
+        "lat": 45.803,
+        "products": "东北管理总部与核心研发载体（投资近1亿元、3万㎡，建合成生物学工程化/多尺度发酵/生物技术转化五大平台）",
+        "capacity_kt": null,
+        "status": "已投产"
+      },
+      {
         "city": "绥化",
         "province": "黑龙江",
         "county_or_zone": "绥化象屿金谷生化产业园",

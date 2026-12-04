@@ -14,7 +14,7 @@ const QUICK_LENSES = ["density", "capital", "track", "capacity", "feedstock", "p
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const fmtNum = (v, unit = "") => (v == null ? "—" : `${Number(v).toLocaleString("zh-CN", { maximumFractionDigits: 1 })}${unit ? " " + unit : ""}`);
 
-const DATA_VER = "1.2.0";
+const DATA_VER = "1.2.1";
 
 async function loadAll() {
   const names = ["world", "inset", "cities", "provinces", "companies", "sites", "trade", "nation", "lenses", "sources"];
@@ -33,6 +33,7 @@ const state = {
   hoverCity: null,
   hoverRoute: null,
   selectedCity: null,
+  selectedCompany: null,
   selectedProvince: null,
   selectedRoute: null,
   selectedSite: null,
@@ -210,6 +211,7 @@ function renderLegend() {
 // ---------------------------------------------------------------- UI: Detail Panel
 function closeDetail() {
   state.selectedCity = null;
+  state.selectedCompany = null;
   state.selectedProvince = null;
   state.selectedRoute = null;
   state.selectedSite = null;
@@ -220,6 +222,7 @@ function closeDetail() {
 
 function selectCity(c, fly = true) {
   state.selectedCity = c;
+  state.selectedCompany = null;
   state.selectedProvince = null;
   state.selectedRoute = null;
   state.selectedSite = null;
@@ -233,8 +236,50 @@ function selectCity(c, fly = true) {
   requestDraw();
 }
 
+function selectCompany(co, fly = true) {
+  if (!co) return;
+  // Auto-widen scope if company tier isn't currently included
+  if (!SCOPE_TIERS[state.scope].has(co.tier)) {
+    state.scope = co.tier === "ecosystem_ext" ? "broad_bioeconomy" : "full_chain";
+    updateScopeDerived();
+  }
+  state.selectedCompany = co;
+  state.selectedCity = null;
+  state.selectedProvince = null;
+  state.selectedRoute = null;
+  state.selectedSite = null;
+  state.detailOpen = true;
+  if (fly) {
+    const coRoutes = data.trade.routes.filter((r) => r.company_id === co.id);
+    const hqCity = data.cities.find((ci) => ci.hq.includes(co.id));
+    if (coRoutes.length) {
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      for (const r of coRoutes) {
+        minX = Math.min(minX, r.ax, r.bx);
+        maxX = Math.max(maxX, r.ax, r.bx);
+        minY = Math.min(minY, r.ay, r.by);
+        maxY = Math.max(maxY, r.ay, r.by);
+      }
+      const spanW = Math.max(420, (maxX - minX) * 1.45);
+      const spanH = Math.max(360, (maxY - minY) * 1.55);
+      const availW = window.innerWidth > 860 ? (window.innerWidth - 420) : window.innerWidth - 40;
+      const availH = window.innerHeight - 140;
+      const targetScale = Math.max(0.24, Math.min(0.75, Math.min(availW / spanW, availH / spanH)));
+      const offsetKm = window.innerWidth > 860 ? (190 / targetScale) : 0;
+      cam.flyTo((minX + maxX) / 2 + offsetKm, (minY + maxY) / 2, targetScale);
+    } else if (hqCity) {
+      const s = Math.max(cam.scale, 0.72);
+      const offsetKm = window.innerWidth > 860 ? (185 / s) : 0;
+      cam.flyTo(hqCity.x + offsetKm, hqCity.y, s);
+    }
+  }
+  renderDetail();
+  requestDraw();
+}
+
 function selectProvince(pIdx) {
   state.selectedCity = null;
+  state.selectedCompany = null;
   state.selectedProvince = pIdx;
   state.selectedRoute = null;
   state.selectedSite = null;
@@ -245,6 +290,7 @@ function selectProvince(pIdx) {
 
 function selectSite(kind, item) {
   state.selectedCity = null;
+  state.selectedCompany = null;
   state.selectedProvince = null;
   state.selectedRoute = null;
   state.selectedSite = { kind, item };
@@ -255,6 +301,7 @@ function selectSite(kind, item) {
 
 function selectRoute(r) {
   state.selectedCity = null;
+  state.selectedCompany = null;
   state.selectedProvince = null;
   state.selectedSite = null;
   state.selectedRoute = r;
@@ -269,6 +316,92 @@ function renderDetail() {
   el.hidden = false;
   const m = state.mode;
   const s = state.scope;
+
+  if (state.selectedCompany) {
+    const co = state.selectedCompany;
+    const ti = TIERS[co.tier];
+    const hqCity = data.cities.find((ci) => ci.hq.includes(co.id));
+    const coRoutes = data.trade.routes.filter((r) => r.company_id === co.id);
+    const bases = co.production_bases || [];
+    el.innerHTML = `
+      <div class="dp-header">
+        <div>
+          <h2 class="dp-title">${esc(co.name)}</h2>
+          <div class="dp-sub">${esc(co.full_name || co.name)}${co.listed_ticker ? ` · ${esc(co.listed_ticker)}` : ""}</div>
+        </div>
+        <button class="icon-btn" id="dp-close">✕</button>
+      </div>
+      <div class="co-focus-bar">
+        <span>🎯 仅高亮本企业专属全国布局与连线</span>
+        ${hqCity ? `<button class="btn-link" id="btn-back-city">← ${esc(hqCity.name)}总览</button>` : ""}
+      </div>
+      <div class="pill-row">
+        <span class="pill" style="border-color:${tc(ti, m)};color:${tc(ti, m)}">${esc(t(ti, m))}</span>
+        ${co.founded_year ? `<span class="pill">成立于 ${co.founded_year}</span>` : ""}
+        ${co.funding_stage ? `<span class="pill">${esc(co.funding_stage)}</span>` : ""}
+      </div>
+      <div class="stat-grid">
+        <div class="stat-box"><div class="stat-k">资本规模</div><div class="stat-v" style="color:${tc(YIELDS[1], m)}">${fmtNum(co.capital_rmb_100m, "亿元")}${co.capital_estimated ? " *" : ""}</div></div>
+        <div class="stat-box"><div class="stat-k">核心发酵/转化产能</div><div class="stat-v" style="color:${tc(YIELDS[2], m)}">${fmtNum(co.fermentation_tonnage_kt, "千吨/年")}</div></div>
+        <div class="stat-box"><div class="stat-k">研发/总部节点</div><div class="stat-v" style="font-size:14px">${esc(co.hq_province)}·${esc(co.hq_city)}</div></div>
+        <div class="stat-box"><div class="stat-k">跨省连线 / 基地</div><div class="stat-v">${coRoutes.length} 条 / ${bases.length} 处</div></div>
+      </div>
+      <div class="sec-h"><span>技术底盘与核心产品</span></div>
+      <div class="item-card">
+        <div class="ic-meta"><b>底盘/技术：</b>${esc(co.chassis_or_tech || "—")}</div>
+        <div class="ic-meta" style="margin-top:4px"><b>核心产品：</b>${esc((co.core_products || []).join(" · "))}</div>
+        ${co.note ? `<div class="ic-note" style="margin-top:6px">${esc(co.note)}</div>` : ""}
+        <div class="ic-meta" style="margin-top:6px">来源：${esc(co.source_tag || "—")}</div>
+      </div>
+      <div class="sec-h"><span>全国研发与制造基地布局 (${bases.length + 1})</span></div>
+      <div class="card-list">
+        <div class="item-card clickable" data-fly-city="${esc(hqCity?.id || "")}">
+          <div class="ic-top">
+            <span class="ic-name">📍 ${esc(co.hq_province)}·${esc(co.hq_city)}（总部/研发）</span>
+            <span class="sr-meta">飞往 →</span>
+          </div>
+          <div class="ic-meta">${esc(co.hq_district_or_park || "总部/核心研发中心")}</div>
+        </div>
+        ${bases.map((b) => {
+          const matchRoute = coRoutes.find((r) => r.dest_city === b.city && r.dest_province === b.province);
+          const targetCityId = matchRoute?.b || data.cities.find((ci) => ci.name === b.city && ci.province === b.province)?.id || "";
+          return `<div class="item-card ${targetCityId ? "clickable" : ""}" data-fly-city="${esc(targetCityId)}">
+            <div class="ic-top">
+              <span class="ic-name">🏭 ${esc(b.province)}·${esc(b.city)}</span>
+              <span class="sr-meta">${b.capacity_kt != null ? fmtNum(b.capacity_kt, "千吨/年") : esc(b.status || "基地")}</span>
+            </div>
+            <div class="ic-meta">${esc(b.county_or_zone || "")}</div>
+            <div class="ic-note">${esc(b.products || "")}</div>
+          </div>`;
+        }).join("")}
+      </div>
+      ${coRoutes.length ? `<div class="sec-h"><span>本企业专属跨省研产连线 (${coRoutes.length})</span></div>
+        <div class="card-list">${coRoutes.map((r) => `
+          <div class="item-card clickable" data-fly-city="${esc(r.b || "")}">
+            <div class="ic-top">
+              <span class="ic-name">${esc(r.origin_city)} ➔ ${esc(r.dest_province)}·${esc(r.dest_city)}</span>
+              <span class="sr-meta">${r.distance_km} km</span>
+            </div>
+            <div class="ic-meta">${esc(r.products)}${r.capacity_kt ? ` · ${r.capacity_kt} 千吨/年` : ""}</div>
+          </div>`).join("")}</div>`
+        : `<div class="sec-h"><span>跨省研产连线</span></div><div class="item-card"><div class="ic-meta">当前以 ${esc(co.hq_city)} 本地研发/产研一体化布局为主，暂无跨省异地发酵基地连线。</div></div>`}
+    `;
+    el.querySelector("#dp-close").onclick = closeDetail;
+    const backBtn = el.querySelector("#btn-back-city");
+    if (backBtn && hqCity) backBtn.onclick = () => selectCity(hqCity, false);
+    el.querySelectorAll("[data-fly-city]").forEach((card) => {
+      card.onclick = () => {
+        const target = cityById.get(card.dataset.flyCity);
+        if (target) {
+          const s = Math.max(cam.scale, 0.72);
+          const offsetKm = window.innerWidth > 860 ? (185 / s) : 0;
+          cam.flyTo(target.x + offsetKm, target.y, s);
+          requestDraw();
+        }
+      };
+    });
+    return;
+  }
 
   if (state.selectedCity) {
     const c = state.selectedCity;
@@ -298,23 +431,24 @@ function renderDetail() {
           const tr = TRACKS[d.id];
           return `<span class="pill" style="border-color:${tr.color}">${tr.icon} ${esc(t(tr, m))}${d.lq ? ` · LQ ${d.lq}` : ""}</span>`;
         }).join("")}</div>` : ""}
-      ${hqList.length ? `<div class="sec-h"><span>总部企业 (${hqList.length})</span></div>
+      ${hqList.length ? `<div class="sec-h"><span>总部企业 (${hqList.length}) · 点击看专属布局</span></div>
         <div class="card-list">${hqList.map((co) => {
           const ti = TIERS[co.tier];
-          return `<div class="item-card">
+          const coRouteCount = data.trade.routes.filter((r) => r.company_id === co.id).length;
+          return `<div class="item-card clickable" data-comp-id="${esc(co.id)}">
             <div class="ic-top">
               <span class="ic-name">${esc(co.name)}${co.listed_ticker ? ` <small style="color:var(--gold)">${esc(co.listed_ticker)}</small>` : ""}</span>
               <span class="ic-tag" style="color:${tc(ti, m)};border-color:${tc(ti, m)}">${esc(t(ti, m))}</span>
             </div>
             <div class="ic-meta">${esc((co.core_products || []).slice(0, 3).join(" · "))}</div>
-            <div class="ic-meta">资本：${fmtNum(co.capital_rmb_100m, "亿元")}${co.capital_estimated ? " (估算)" : ""} · 产能：${fmtNum(co.fermentation_tonnage_kt, "千吨/年")}</div>
+            <div class="ic-meta">资本：${fmtNum(co.capital_rmb_100m, "亿元")}${co.capital_estimated ? " (估算)" : ""} · 产能：${fmtNum(co.fermentation_tonnage_kt, "千吨/年")}${coRouteCount ? ` · <b>${coRouteCount}条专属连线 →</b>` : " · 查看布局 →"}</div>
             ${co.note ? `<div class="ic-note">${esc(co.note)}</div>` : ""}
           </div>`;
         }).join("")}</div>` : ""}
       ${baseList.length ? `<div class="sec-h"><span>落户生产基地 (${baseList.length})</span></div>
         <div class="card-list">${baseList.map((b) => {
           const co = compById.get(b.company);
-          return `<div class="item-card">
+          return `<div class="item-card clickable" data-comp-id="${esc(b.company)}">
             <div class="ic-top"><span class="ic-name">${esc(co?.name || b.company)}</span><span class="sr-meta">${fmtNum(b.capacity_kt, "千吨/年")}</span></div>
             <div class="ic-meta">${esc(b.county_or_zone || b.city)} · ${esc(b.products || "")}</div>
           </div>`;
@@ -345,6 +479,12 @@ function renderDetail() {
         }).join("")}</div>` : ""}
     `;
     el.querySelector("#dp-close").onclick = closeDetail;
+    el.querySelectorAll("[data-comp-id]").forEach((card) => {
+      card.onclick = () => {
+        const co = compById.get(card.dataset.compId);
+        if (co) selectCompany(co, true);
+      };
+    });
     el.querySelectorAll("[data-fly-city]").forEach((card) => {
       card.onclick = () => { const target = cityById.get(card.dataset.flyCity); if (target) selectCity(target, true); };
     });
@@ -389,6 +529,12 @@ function renderDetail() {
         </div>`).join("")}</div>` : ""}
     `;
     el.querySelector("#dp-close").onclick = closeDetail;
+    el.querySelectorAll("[data-comp-id]").forEach((card) => {
+      card.onclick = () => {
+        const co = compById.get(card.dataset.compId);
+        if (co) selectCompany(co, true);
+      };
+    });
     el.querySelectorAll("[data-fly-city]").forEach((card) => {
       card.onclick = () => { const target = cityById.get(card.dataset.flyCity); if (target) selectCity(target, true); };
     });
@@ -441,11 +587,16 @@ function renderDetail() {
         <div class="ic-note" style="margin-top:6px">产品：${esc(r.products)}</div>
       </div>
       <div class="pill-row" style="margin-top:10px">
+        <button class="btn" id="btn-route-comp">🎯 查看「${esc(r.company_name)}」专属布局</button>
         ${r.a ? `<button class="btn" data-fly-city="${r.a}">飞往研发城市 (${esc(r.origin_city)})</button>` : ""}
         ${r.b ? `<button class="btn" data-fly-city="${r.b}">飞往制造基地 (${esc(r.dest_city)})</button>` : ""}
       </div>
     `;
     el.querySelector("#dp-close").onclick = closeDetail;
+    el.querySelector("#btn-route-comp").onclick = () => {
+      const co = compById.get(r.company_id);
+      if (co) selectCompany(co, true);
+    };
     el.querySelectorAll("[data-fly-city]").forEach((btn) => {
       btn.onclick = () => { const target = cityById.get(btn.dataset.flyCity); if (target) selectCity(target, true); };
     });
@@ -545,8 +696,7 @@ function setupSearch() {
           if (h.ref.label) cam.flyTo(h.ref.label.x, h.ref.label.y, 0.42);
           selectProvince(h.ref.index);
         } else if (h.kind === "company") {
-          const c = data.cities.find((ci) => ci.hq.includes(h.ref.id));
-          if (c) selectCity(c, true);
+          selectCompany(h.ref, true);
         } else if (h.kind === "wonder" || h.kind === "fort" || h.kind === "park") {
           cam.flyTo(h.ref.x, h.ref.y, 0.85);
           selectSite(h.kind, h.ref);

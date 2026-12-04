@@ -302,21 +302,41 @@ export function renderFrame(ctx, cam, world, data, state) {
   ctx.stroke();
 
   // 4. Trade Routes (研产商路 / 跨省研产连线)
+  const selCo = state.selectedCompany;
   const visibleRoutes = state.layers.trade ? state.activeRoutes : [];
   if (visibleRoutes.length) {
-    for (const r of visibleRoutes) {
-      const isHi = state.hoverRoute === r || state.selectedRoute === r ||
-        (state.selectedCity && (r.a === state.selectedCity.id || r.b === state.selectedCity.id));
+    // Draw dimmed routes first, highlighted routes on top
+    const orderedRoutes = (selCo || state.selectedCity || state.selectedRoute)
+      ? [...visibleRoutes].sort((a, b) => {
+          const ha = selCo ? (a.company_id === selCo.id) : (state.selectedRoute === a || (state.selectedCity && (a.a === state.selectedCity.id || a.b === state.selectedCity.id)));
+          const hb = selCo ? (b.company_id === selCo.id) : (state.selectedRoute === b || (state.selectedCity && (b.a === state.selectedCity.id || b.b === state.selectedCity.id)));
+          return (ha ? 1 : 0) - (hb ? 1 : 0);
+        })
+      : visibleRoutes;
+    for (const r of orderedRoutes) {
+      const isCompanyMatch = selCo ? (r.company_id === selCo.id) : false;
+      const isHi = selCo
+        ? (isCompanyMatch || state.hoverRoute === r)
+        : (state.hoverRoute === r || state.selectedRoute === r ||
+          (state.selectedCity && (r.a === state.selectedCity.id || r.b === state.selectedCity.id)));
+      const isDim = Boolean(selCo || state.selectedCity || state.selectedRoute) && !isHi;
       const [cx, cy] = routeControlPoint(r);
       const w = (r.capacity_kt ? Math.min(3.8, 1.2 + Math.log10(1 + r.capacity_kt) * 0.85) : 1.4) / scale;
       ctx.beginPath();
       ctx.moveTo(r.ax, r.ay);
       ctx.quadraticCurveTo(cx, cy, r.bx, r.by);
+      if (isDim) {
+        ctx.strokeStyle = isAcad ? "rgba(100,116,139,0.08)" : "rgba(148,163,184,0.09)";
+        ctx.lineWidth = Math.max(0.7 / scale, w * 0.65);
+        ctx.setLineDash([]);
+        ctx.stroke();
+        continue;
+      }
       if (isAcad) {
         ctx.strokeStyle = isHi
           ? "rgba(220,38,38,0.92)"
           : (r.tier === "core_native" ? "rgba(29,78,216,0.42)" : "rgba(180,83,9,0.34)");
-        ctx.lineWidth = isHi ? w * 1.85 : w * 0.9;
+        ctx.lineWidth = isHi ? w * 1.9 : w * 0.9;
         ctx.setLineDash([]);
       } else {
         ctx.strokeStyle = isHi
@@ -332,7 +352,7 @@ export function renderFrame(ctx, cam, world, data, state) {
       const [px, py] = quadPoint(r.ax, r.ay, cx, cy, r.bx, r.by, 0.68);
       const [px2, py2] = quadPoint(r.ax, r.ay, cx, cy, r.bx, r.by, 0.72);
       const ang = Math.atan2(py2 - py, px2 - px);
-      const ah = (isHi ? 8 : 5.2) / scale;
+      const ah = (isHi ? 8.5 : 5.2) / scale;
       ctx.beginPath();
       ctx.moveTo(px2, py2);
       ctx.lineTo(px2 - ah * Math.cos(ang - 0.55), py2 - ah * Math.sin(ang - 0.55));
@@ -449,44 +469,71 @@ export function renderFrame(ctx, cam, world, data, state) {
   // 8. City banners / Proportional Investor Bubbles (collision-avoided, sorted by active scope score)
   const placedBoxes = [];
   const scope = state.scope;
-  const sortedCities = [...data.cities].sort((a, b) => (b.score[scope] || 0) - (a.score[scope] || 0));
+  const coHqCityIds = new Set();
+  const coBaseCityIds = new Set();
+  if (selCo) {
+    for (const c of data.cities) {
+      if (c.hq.includes(selCo.id)) coHqCityIds.add(c.id);
+      if (c.bases.some((b) => b.company === selCo.id)) coBaseCityIds.add(c.id);
+    }
+    for (const r of data.trade.routes) {
+      if (r.company_id === selCo.id) {
+        if (r.a) coHqCityIds.add(r.a);
+        if (r.b) coBaseCityIds.add(r.b);
+      }
+    }
+  }
+  const sortedCities = [...data.cities].sort((a, b) => {
+    if (selCo) {
+      const pa = coHqCityIds.has(a.id) ? 2 : (coBaseCityIds.has(a.id) ? 1 : 0);
+      const pb = coHqCityIds.has(b.id) ? 2 : (coBaseCityIds.has(b.id) ? 1 : 0);
+      if (pa !== pb) return pb - pa;
+    }
+    return (b.score[scope] || 0) - (a.score[scope] || 0);
+  });
 
   for (const c of sortedCities) {
     const y = c.yields[scope];
-    const hasActivity = (c.counts[scope].hq + c.counts[scope].bases + c.wonders.length + c.parks.length) > 0;
+    const isCoHq = selCo && coHqCityIds.has(c.id);
+    const isCoBase = selCo && coBaseCityIds.has(c.id);
+    const isCoNode = isCoHq || isCoBase;
+    const hasActivity = isCoNode || (c.counts[scope].hq + c.counts[scope].bases + c.wonders.length + c.parks.length) > 0;
     if (!hasActivity) continue;
     const [sx, sy] = cam.toScreen(c.x, c.y);
     if (sx < -80 || sx > vw + 80 || sy < 48 || sy > vh + 20) continue;
 
-    const isSel = state.selectedCity?.id === c.id;
+    const isSel = state.selectedCity?.id === c.id || isCoNode;
     const isHov = state.hoverCity?.id === c.id;
     const primaryTrack = c.districts[scope]?.[0]?.id;
     const badgeColor = primaryTrack ? TRACKS[primaryTrack].color : (isAcad ? "#1e3a8a" : "#b89648");
+
+    ctx.save();
+    if (selCo && !isCoNode) ctx.globalAlpha = 0.28;
 
     if (isAcad) {
       // Proportional translucent investor data bubble + crisp center point
       const weight = c.counts[scope].hq * 1.8 + c.counts[scope].bases * 0.9 + Math.log10(1 + (y.gold || 0)) * 2.2;
       const bubbleR = Math.max(5.5, Math.min(22, 4.2 + Math.sqrt(weight) * 2.6));
-      const [br, bg, bb] = hexToRgb(badgeColor);
+      const [br, bg, bb] = hexToRgb(isCoHq ? "#dc2626" : (isCoBase ? "#1d4ed8" : badgeColor));
       ctx.beginPath();
-      ctx.arc(sx, sy, bubbleR, 0, Math.PI * 2);
+      ctx.arc(sx, sy, isCoNode ? Math.max(bubbleR, 10) : bubbleR, 0, Math.PI * 2);
       ctx.fillStyle = isSel ? `rgba(${br},${bg},${bb},0.34)` : `rgba(${br},${bg},${bb},0.18)`;
       ctx.fill();
-      ctx.strokeStyle = isSel || isHov ? "#1e3a8a" : `rgba(${br},${bg},${bb},0.78)`;
+      ctx.strokeStyle = isCoHq ? "#dc2626" : (isSel || isHov ? "#1e3a8a" : `rgba(${br},${bg},${bb},0.78)`);
       ctx.lineWidth = isSel || isHov ? 2.0 : 1.3;
       ctx.stroke();
 
       ctx.beginPath();
-      ctx.arc(sx, sy, 3.0, 0, Math.PI * 2);
-      ctx.fillStyle = isSel ? "#dc2626" : badgeColor;
+      ctx.arc(sx, sy, isCoNode ? 3.8 : 3.0, 0, Math.PI * 2);
+      ctx.fillStyle = isCoHq ? "#dc2626" : (isCoBase ? "#1d4ed8" : (isSel ? "#dc2626" : badgeColor));
       ctx.fill();
       ctx.strokeStyle = "#ffffff";
       ctx.lineWidth = 1.1;
       ctx.stroke();
 
       // Clean editorial callout pill
-      const label = c.name;
-      const showStats = scale > 0.36 || isSel || isHov;
+      const label = isCoHq ? `${c.name} · 总部` : (isCoBase ? `${c.name} · 基地` : c.name);
+      const showStats = !selCo && (scale > 0.36 || isSel || isHov);
       const statParts = [];
       if (showStats) {
         const cnt = c.counts[scope].hq + c.counts[scope].bases;
@@ -503,14 +550,14 @@ export function renderFrame(ctx, cam, world, data, state) {
       const bw = Math.max(40, nameW + statW + 16);
       const bh = 19;
       const bx = sx - bw / 2;
-      const by = sy - bubbleR - bh - 3;
+      const by = sy - (isCoNode ? Math.max(bubbleR, 10) : bubbleR) - bh - 3;
       const box = [bx - 3, by - 3, bx + bw + 3, by + bh + 3];
 
       const collides = !isSel && !isHov && placedBoxes.some((p) => box[0] < p[2] && p[0] < box[2] && box[1] < p[3] && p[1] < box[3]);
       if (!collides) {
         placedBoxes.push(box);
-        ctx.fillStyle = isSel ? "#1e3a8a" : "rgba(255,255,255,0.93)";
-        ctx.strokeStyle = isSel || isHov ? "#1e3a8a" : "rgba(15,23,42,0.18)";
+        ctx.fillStyle = isCoHq ? "#dc2626" : (isSel ? "#1e3a8a" : "rgba(255,255,255,0.93)");
+        ctx.strokeStyle = isCoHq ? "#991b1b" : (isSel || isHov ? "#1e3a8a" : "rgba(15,23,42,0.18)");
         ctx.lineWidth = isSel || isHov ? 1.5 : 1.0;
         ctx.beginPath();
         ctx.roundRect(bx, by, bw, bh, 4);
@@ -520,7 +567,7 @@ export function renderFrame(ctx, cam, world, data, state) {
         // Crisp track dot
         ctx.beginPath();
         ctx.arc(bx + 6.5, by + bh / 2, 2.6, 0, Math.PI * 2);
-        ctx.fillStyle = isSel ? "#93c5fd" : badgeColor;
+        ctx.fillStyle = isSel ? "#ffffff" : badgeColor;
         ctx.fill();
 
         ctx.textAlign = "left";
@@ -538,22 +585,23 @@ export function renderFrame(ctx, cam, world, data, state) {
       } else {
         hitList.push({ kind: "city", data: c, x: sx, y: sy, r: Math.max(9, bubbleR) });
       }
+      ctx.restore();
       continue;
     }
 
     // Civ 4X City dot + game banner
     const dotR = Math.min(7, 3 + Math.sqrt(c.counts[scope].hq + c.counts[scope].bases * 0.7) * 1.1);
     ctx.beginPath();
-    ctx.arc(sx, sy, dotR, 0, Math.PI * 2);
-    ctx.fillStyle = isSel ? "#fff2a6" : (c.counts[scope].hq > 0 ? "#e8c55a" : "#7ccbe8");
+    ctx.arc(sx, sy, isCoNode ? Math.max(dotR, 5.5) : dotR, 0, Math.PI * 2);
+    ctx.fillStyle = isCoHq ? "#ffe273" : (isCoBase ? "#4fd1c5" : (isSel ? "#fff2a6" : (c.counts[scope].hq > 0 ? "#e8c55a" : "#7ccbe8")));
     ctx.fill();
     ctx.strokeStyle = "#0e1520";
     ctx.lineWidth = 1.6;
     ctx.stroke();
 
     // Banner plate (hide overlapping smaller cities at low zoom)
-    const label = c.name;
-    const showStats = scale > 0.38 || isSel || isHov;
+    const label = isCoHq ? `${c.name} · 总部` : (isCoBase ? `${c.name} · 基地` : c.name);
+    const showStats = !selCo && (scale > 0.38 || isSel || isHov);
     const statParts = [];
     if (showStats) {
       if (y.science > 0) statParts.push(`🧪${Math.round(y.science)}`);
@@ -576,7 +624,7 @@ export function renderFrame(ctx, cam, world, data, state) {
     if (!collides) {
       placedBoxes.push(box);
       ctx.fillStyle = isSel ? "rgba(38,52,72,0.97)" : "rgba(15,24,35,0.9)";
-      ctx.strokeStyle = isSel || isHov ? "#ffe273" : "rgba(201,164,92,0.65)";
+      ctx.strokeStyle = isCoHq ? "#ffe273" : (isCoBase ? "#4fd1c5" : (isSel || isHov ? "#ffe273" : "rgba(201,164,92,0.65)"));
       ctx.lineWidth = isSel || isHov ? 1.8 : 1.1;
       ctx.beginPath();
       ctx.roundRect(bx, by, bw, bh, 4);
@@ -584,7 +632,7 @@ export function renderFrame(ctx, cam, world, data, state) {
       ctx.stroke();
 
       // Left track accent bar
-      ctx.fillStyle = badgeColor;
+      ctx.fillStyle = isCoHq ? "#ffe273" : (isCoBase ? "#4fd1c5" : badgeColor);
       ctx.fillRect(bx + 1, by + 2, 3.5, bh - 4);
 
       ctx.textAlign = "left";
@@ -602,6 +650,7 @@ export function renderFrame(ctx, cam, world, data, state) {
     } else {
       hitList.push({ kind: "city", data: c, x: sx, y: sy, r: 9 });
     }
+    ctx.restore();
   }
 
   // 9. South China Sea Inset Cartouche (南海诸岛附图，规范绘于右下角)

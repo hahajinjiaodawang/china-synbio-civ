@@ -434,3 +434,19 @@ body.theme-academic .modal-card li { color: #334155; }
 body.theme-academic .tbl th,
 body.theme-academic .tbl td { border-bottom-color: rgba(15, 23, 42, 0.1); }
 body.theme-academic .tbl tr.click-row:hover td { background: rgba(30, 58, 138, 0.06); }
+
+/* Company focus banner in detail panel */
+.co-focus-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 7px 10px; margin-bottom: 10px; border-radius: 6px;
+  background: rgba(232, 197, 90, 0.14); border: 1px solid var(--border-hi);
+  font-size: 11.5px; color: var(--gold); font-weight: 600;
+}
+.btn-link {
+  border: 0; background: transparent; color: var(--accent); cursor: pointer;
+  font-size: 11.5px; font-weight: 600; padding: 2px 4px; font-family: inherit; white-space: nowrap;
+}
+.btn-link:hover { text-decoration: underline; }
+body.theme-academic .co-focus-bar {
+  background: rgba(30, 58, 138, 0.08); border-color: rgba(30, 58, 138, 0.28); color: #1e3a8a;
+}
