@@ -14,7 +14,7 @@ const QUICK_LENSES = ["density", "capital", "track", "capacity", "feedstock", "p
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const fmtNum = (v, unit = "") => (v == null ? "—" : `${Number(v).toLocaleString("zh-CN", { maximumFractionDigits: 1 })}${unit ? " " + unit : ""}`);
 
-const DATA_VER = "1.2.1";
+const DATA_VER = "1.3.0";
 
 async function loadAll() {
   const names = ["world", "inset", "cities", "provinces", "companies", "sites", "trade", "nation", "lenses", "sources"];

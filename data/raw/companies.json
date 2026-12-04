@@ -355,7 +355,7 @@
     "capital_estimated": true,
     "fermentation_tonnage_kt": null,
     "production_bases": [],
-    "note": "LEAP研发中心含自动化中试管线",
+    "note": "LEAP研发中心含自动化中试管线；2026年6月凭物理人工智能生物制造平台SAION AI与黑灯实验室入选世界经济论坛(WEF)全球AI应用之星",
     "confidence": "verified",
     "source_tag": "公开融资报道/企业官网/本轮检索"
   },
@@ -4703,5 +4703,947 @@
     "note": "市值口径待阶段3统一",
     "confidence": "partial",
     "source_tag": "公开资料(待复核)"
+  },
+  {
+    "id": "leaf-bio",
+    "name": "利夫生物",
+    "full_name": "合肥利夫生物科技有限公司（Leaf Bio）",
+    "tier": "core_native",
+    "founded_year": 2019,
+    "hq_city": "合肥",
+    "hq_province": "安徽",
+    "hq_district_or_park": "合肥高新区创新产业园（中科大系）",
+    "hq_lon": 117.131,
+    "hq_lat": 31.839,
+    "sub_tracks": [
+      "biomaterial_forge"
+    ],
+    "core_products": [
+      "FDCA(2,5-呋喃二甲酸)",
+      "PEF生物基聚酯",
+      "非粮生物质HMF/生物基长丝"
+    ],
+    "chassis_or_tech": "非粮生物质-葡萄糖-HMF-FDCA-PEF全产业链生物催化与绿色合成工艺（获全球首个FDCA/PEF双料ISCC PLUS认证）",
+    "funding_stage": "C轮（新凤鸣/合肥产投/纪源资本等）",
+    "listed_ticker": null,
+    "capital_rmb_100m": 30.0,
+    "capital_estimated": true,
+    "fermentation_tonnage_kt": 16.0,
+    "production_bases": [
+      {
+        "city": "铜陵",
+        "province": "安徽",
+        "county_or_zone": "铜陵经开区（全球首条万吨级FDCA基地）",
+        "lon": 117.812,
+        "lat": 30.945,
+        "products": "全球首条1.5万吨/年FDCA商业化产线（总投资10亿元）",
+        "capacity_kt": 15.0,
+        "status": "建设/投产中"
+      },
+      {
+        "city": "蚌埠",
+        "province": "安徽",
+        "county_or_zone": "蚌埠生物基材料产业园",
+        "lon": 117.389,
+        "lat": 32.916,
+        "products": "全球首条千吨级高纯度(99.99%)FDCA示范产线",
+        "capacity_kt": 1.0,
+        "status": "已投产"
+      },
+      {
+        "city": "杭州",
+        "province": "浙江",
+        "county_or_zone": "杭州应用研发与长三角商务协同中心",
+        "lon": 120.205,
+        "lat": 30.242,
+        "products": "PEF纤维应用研发、长三角化纤龙头协同与品牌合作中心",
+        "capacity_kt": null,
+        "status": "已投产"
+      }
+    ],
+    "note": "源自中国科大生物质洁净能源重点实验室，FDCA/PEF赛道绝对人气明星；获新凤鸣1亿元战略增资及合肥产投等多轮融资至C轮，与化纤龙头打通100%生物基PEF长丝量产",
+    "confidence": "verified",
+    "source_tag": "36氪 / 利夫生物公众号 / 2025-2026融资披露"
+  },
+  {
+    "id": "levinthal-bio",
+    "name": "力文所",
+    "full_name": "杭州力文所生物科技有限公司（Levinthal Biotech）",
+    "tier": "core_native",
+    "founded_year": 2021,
+    "hq_city": "杭州",
+    "hq_province": "浙江",
+    "hq_district_or_park": "萧山经济技术开发区信息港六期",
+    "hq_lon": 120.264,
+    "hq_lat": 30.205,
+    "sub_tracks": [
+      "enabling_campus",
+      "beauty_health_plaza"
+    ],
+    "core_products": [
+      "Pallatom全原子蛋白质设计平台",
+      "天然甜味剂(瑞鲍迪苷M)",
+      "抗冻蛋白",
+      "抗体工具酶(IdeZ/IdeS/PNGase F)"
+    ],
+    "chassis_or_tech": "全原子AI蛋白质设计大模型Pallatom（入选英伟达推荐）+ Lésign智能化蛋白设计 + 2500㎡干湿闭环中试车间",
+    "funding_stage": "Pre-A轮（金雨茂物/君科丹木/凯泰/真格）",
+    "listed_ticker": null,
+    "capital_rmb_100m": 5.0,
+    "capital_estimated": true,
+    "fermentation_tonnage_kt": null,
+    "production_bases": [],
+    "note": "杭州高人气AI+蛋白质设计先锋，2025年12月完成数千万元Pre-A轮融资，全球首次攻克混旋性环肽AI设计难题，布局甜味剂/工具酶/护肤蛋白数十条管线",
+    "confidence": "verified",
+    "source_tag": "36氪 / 投资界 / 动脉网 2025-12"
+  },
+  {
+    "id": "geneiii-bio",
+    "name": "仅三生物",
+    "full_name": "江苏仅三生物科技有限公司（GeneIII）",
+    "tier": "core_native",
+    "founded_year": 2021,
+    "hq_city": "南京",
+    "hq_province": "江苏",
+    "hq_district_or_park": "南京江北新区/生物医药谷",
+    "hq_lon": 118.712,
+    "hq_lat": 32.165,
+    "sub_tracks": [
+      "beauty_health_plaza"
+    ],
+    "core_products": [
+      "99.99%超高纯度麦角硫因(EGT)",
+      "口服抗衰与功能护肤活性原料"
+    ],
+    "chassis_or_tech": "合成生物学高产菌株构建 + 医药级cGMP大容量发酵纯化工艺",
+    "funding_stage": "Pre-A+轮（集富亚洲/拓新药业，累计过亿）",
+    "listed_ticker": null,
+    "capital_rmb_100m": 8.0,
+    "capital_estimated": true,
+    "fermentation_tonnage_kt": 0.05,
+    "production_bases": [],
+    "note": "全球麦角硫因赛道高人气代表，2025年连获集富亚洲领投亿元级Pre-A轮及拓新药业领投Pre-A+轮，月产数吨级医药级cGMP麦角硫因并获小红书/消费端高度关注",
+    "confidence": "verified",
+    "source_tag": "36氪 / 投资界 / 2025融资公告"
+  },
+  {
+    "id": "bioengine-nb",
+    "name": "酶赛生物",
+    "full_name": "宁波酶赛生物工程有限公司（BioEngine）",
+    "tier": "core_native",
+    "founded_year": 2013,
+    "hq_city": "宁波",
+    "hq_province": "浙江",
+    "hq_district_or_park": "宁波高新区",
+    "hq_lon": 121.622,
+    "hq_lat": 29.885,
+    "sub_tracks": [
+      "enabling_campus",
+      "biomed_sanctuary"
+    ],
+    "core_products": [
+      "定向进化工业酶制剂",
+      "手性医药中间体",
+      "多酶串联精细化学品"
+    ],
+    "chassis_or_tech": "BioEngine酶定向进化平台 + BioNavigator虚拟酶设计平台 + 碳中和多酶串联生物制造",
+    "funding_stage": "C轮系列（元生创投/康君资本/中科海创，近3亿元）",
+    "listed_ticker": null,
+    "capital_rmb_100m": 22.0,
+    "capital_estimated": true,
+    "fermentation_tonnage_kt": 2.0,
+    "production_bases": [
+      {
+        "city": "台州",
+        "province": "浙江",
+        "county_or_zone": "台州医药化工园区（收购旻和医药扩建基地）",
+        "lon": 121.421,
+        "lat": 28.656,
+        "products": "酶催化医药中间体与绿色精细化学品规模化基地",
+        "capacity_kt": 2.0,
+        "status": "已投产"
+      }
+    ],
+    "note": "国内酶工程与绿色生物催化第一梯队代表，入选《2025中国合成生物制造TOP101》，通过收购旻和医药打通酶催化到商业化交付全链路",
+    "confidence": "verified",
+    "source_tag": "36氪 / 动脉网 / TOP101榜单"
+  },
+  {
+    "id": "liying-bio",
+    "name": "粒影生物",
+    "full_name": "深圳粒影生物科技有限公司",
+    "tier": "core_native",
+    "founded_year": 2022,
+    "hq_city": "深圳",
+    "hq_province": "广东",
+    "hq_district_or_park": "光明科学城合成生物产业园",
+    "hq_lon": 113.936,
+    "hq_lat": 22.748,
+    "sub_tracks": [
+      "beauty_health_plaza",
+      "enabling_campus"
+    ],
+    "core_products": [
+      "重组三螺旋胶原蛋白",
+      "AI改造工具酶与IVD蛋白",
+      "医美注射填充原料"
+    ],
+    "chassis_or_tech": "结构生物学 + AI计算蛋白质从头设计 + 干湿一体化数据基建",
+    "funding_stage": "A+轮过亿元（2026年底，皓禾资本/光明科学城/常金控）",
+    "listed_ticker": null,
+    "capital_rmb_100m": 12.0,
+    "capital_estimated": true,
+    "fermentation_tonnage_kt": null,
+    "production_bases": [
+      {
+        "city": "常州",
+        "province": "江苏",
+        "county_or_zone": "常州合成生物产业园（南师大产研院协同）",
+        "lon": 119.974,
+        "lat": 31.811,
+        "products": "重组胶原蛋白与蛋白原料长三角放大基地",
+        "capacity_kt": null,
+        "status": "建设中"
+      }
+    ],
+    "note": "深圳光明科学城明星高成长企业，4年连获6轮融资（2026年底完成过亿元A+轮），在重组三螺旋胶原蛋白结构设计与医美器械转化领域热度极高",
+    "confidence": "verified",
+    "source_tag": "动脉网 / 投资界 / 2026融资披露"
+  },
+  {
+    "id": "yanwei-bio",
+    "name": "衍微科技",
+    "full_name": "北京衍微科技有限公司",
+    "tier": "core_native",
+    "founded_year": 2022,
+    "hq_city": "北京",
+    "hq_province": "北京",
+    "hq_district_or_park": "北京经济技术开发区（亦庄）",
+    "hq_lon": 116.508,
+    "hq_lat": 39.795,
+    "sub_tracks": [
+      "biomaterial_forge",
+      "agri_green_grove"
+    ],
+    "core_products": [
+      "高抗逆生物催化剂",
+      "生物基表面活性剂",
+      "绿色农业肥与油田生物化学品"
+    ],
+    "chassis_or_tech": "清华大学非模式底盘（红球菌/芽孢杆菌）合成生物学与极端抗逆生物制造",
+    "funding_stage": "A+轮（国投创益/清控金信/亦庄国投/红杉/峰瑞，超2亿元）",
+    "listed_ticker": null,
+    "capital_rmb_100m": 15.0,
+    "capital_estimated": true,
+    "fermentation_tonnage_kt": 5.0,
+    "production_bases": [],
+    "note": "清华系非模式底盘标杆初创，获红杉中国、峰瑞资本、亦庄国投及国投创益连续加持，聚焦非模式菌株在化工/油田/农业绿色替代的工业落地",
+    "confidence": "verified",
+    "source_tag": "36氪 / 投资界 / 动脉网 2024-2025"
+  },
+  {
+    "id": "viablife",
+    "name": "唯铂莱生物",
+    "full_name": "杭州唯铂莱生物科技有限公司（Viablife）",
+    "tier": "core_native",
+    "founded_year": 2015,
+    "hq_city": "杭州",
+    "hq_province": "浙江",
+    "hq_district_or_park": "西湖区紫金港科技城",
+    "hq_lon": 120.068,
+    "hq_lat": 30.312,
+    "sub_tracks": [
+      "beauty_health_plaza",
+      "biomed_sanctuary"
+    ],
+    "core_products": [
+      "生物合成羟基酪醇",
+      "天然蓝色素(谷氨酰胺靛蓝)",
+      "神经酰胺与烟酰胺衍生物",
+      "医药中间体"
+    ],
+    "chassis_or_tech": "多基因代谢途径重构与柔性生物制造平台",
+    "funding_stage": "战略融资（新和成/中信建投/中美绿色基金/华夏恒天）",
+    "listed_ticker": null,
+    "capital_rmb_100m": 12.0,
+    "capital_estimated": true,
+    "fermentation_tonnage_kt": 1.5,
+    "production_bases": [
+      {
+        "city": "宜春",
+        "province": "江西",
+        "county_or_zone": "江西唯铂莱绿色生物制造基地",
+        "lon": 114.416,
+        "lat": 27.815,
+        "products": "高附加值天然产物、天然色素及绿色医药中间体规模化产线",
+        "capacity_kt": 1.5,
+        "status": "已投产"
+      }
+    ],
+    "note": "杭州紫金港科技城资深合成生物代表（2015年创立），早期获新和成种子轮投资、2025年再获华夏恒天战略加码，产品出口欧美日韩美妆与健康市场",
+    "confidence": "verified",
+    "source_tag": "36氪 / 动脉网 / 唯铂莱官网"
+  },
+  {
+    "id": "hcbio-hf",
+    "name": "和晨生物",
+    "full_name": "合肥和晨生物科技有限公司（HC Bio）",
+    "tier": "core_native",
+    "founded_year": 2022,
+    "hq_city": "合肥",
+    "hq_province": "安徽",
+    "hq_district_or_park": "合肥高新区国家健康大数据产业园",
+    "hq_lon": 117.138,
+    "hq_lat": 31.832,
+    "sub_tracks": [
+      "beauty_health_plaza"
+    ],
+    "core_products": [
+      "母乳低聚糖(HMOs)",
+      "麦角硫因",
+      "高附加值营养与功能性原料"
+    ],
+    "chassis_or_tech": "“合成生物学 + 精准化学”双引擎 + 自主生物合成中试平台",
+    "funding_stage": "A轮超亿元（2026年5月，安徽创投/国元股权/怀格资本）",
+    "listed_ticker": null,
+    "capital_rmb_100m": 10.0,
+    "capital_estimated": true,
+    "fermentation_tonnage_kt": null,
+    "production_bases": [],
+    "note": "合肥合成生物新势力代表，2026年5月完成超亿元A轮融资，荣登《合成生物制造TOP101》新势力榜单，正加速推进HMOs与功能营养原料规模化基地建设",
+    "confidence": "verified",
+    "source_tag": "36氪 / TOP101榜单 / 2026-05融资公告"
+  },
+  {
+    "id": "juwei-bio",
+    "name": "巨微生物",
+    "full_name": "巨微生物技术有限公司",
+    "tier": "core_native",
+    "founded_year": 2024,
+    "hq_city": "无锡",
+    "hq_province": "江苏",
+    "hq_district_or_park": "无锡滨湖/江南大学未来生物科学中心",
+    "hq_lon": 120.275,
+    "hq_lat": 31.488,
+    "sub_tracks": [
+      "beauty_health_plaza"
+    ],
+    "core_products": [
+      "生物活性糖",
+      "超低分子量透明质酸",
+      "二裂酵母与功能寡糖"
+    ],
+    "chassis_or_tech": "江南大学陈坚院士与华南理工团队联合打造的生物活性糖合成生物学平台",
+    "funding_stage": "A+轮（2025年底，金科君创/云庐科创/佳禾食品）",
+    "listed_ticker": null,
+    "capital_rmb_100m": 6.0,
+    "capital_estimated": true,
+    "fermentation_tonnage_kt": null,
+    "production_bases": [
+      {
+        "city": "广州",
+        "province": "广东",
+        "county_or_zone": "广州生物活性原料生产基地",
+        "lon": 113.452,
+        "lat": 23.168,
+        "products": "美妆与功能食品级活性糖、寡糖及发酵滤液基地",
+        "capacity_kt": null,
+        "status": "已投产"
+      }
+    ],
+    "note": "2024年创立即连获两轮数千万融资、2025年底再获A+轮的高速成长新锐，构建“江苏无锡+广东广州”双基地格局",
+    "confidence": "verified",
+    "source_tag": "36氪 / 2024-2025融资报道"
+  },
+  {
+    "id": "genedart-bio",
+    "name": "基茵达生物",
+    "full_name": "北京基茵达生物科技有限公司（GeneDart）",
+    "tier": "core_native",
+    "founded_year": 2020,
+    "hq_city": "北京",
+    "hq_province": "北京",
+    "hq_district_or_park": "北京顺义/中关村生命科学园协同",
+    "hq_lon": 116.654,
+    "hq_lat": 40.128,
+    "sub_tracks": [
+      "beauty_health_plaza",
+      "biomaterial_forge"
+    ],
+    "core_products": [
+      "天然香兰素",
+      "5-羟基色氨酸(5-HTP)",
+      "香紫苏内酯",
+      "绿色香精香料"
+    ],
+    "chassis_or_tech": "AI+合成生物学天然产物代谢通路设计与绿色发酵纯化（中美双研发中心）",
+    "funding_stage": "A+轮（中科长光/顺创产投/中化资本/华大松禾）",
+    "listed_ticker": null,
+    "capital_rmb_100m": 6.0,
+    "capital_estimated": true,
+    "fermentation_tonnage_kt": null,
+    "production_bases": [],
+    "note": "由美国BiotecEra创始人团队回国创立，获中化资本、华大松禾及北京顺义国资加持，专注高附加值天然香料与营养化学品绿色制造",
+    "confidence": "verified",
+    "source_tag": "36氪 / 医药魔方 / 2024-12融资"
+  },
+  {
+    "id": "shenghewanwu",
+    "name": "生合万物",
+    "full_name": "生合万物（苏州）生物科技有限公司",
+    "tier": "core_native",
+    "founded_year": 2021,
+    "hq_city": "苏州",
+    "hq_province": "江苏",
+    "hq_district_or_park": "苏州工业园区（依托中科院分子植物卓越中心）",
+    "hq_lon": 120.732,
+    "hq_lat": 31.268,
+    "sub_tracks": [
+      "beauty_health_plaza",
+      "biomed_sanctuary"
+    ],
+    "core_products": [
+      "稀有人参皂苷单体(CK/Rg3/Rh2)",
+      "麦角硫因",
+      "植物源天然产物"
+    ],
+    "chassis_or_tech": "赵国屏/岳建民院士领衔的植物天然产物微生物从头合成体系",
+    "funding_stage": "Pre-A轮（毅达资本/中科天使）",
+    "listed_ticker": null,
+    "capital_rmb_100m": 5.0,
+    "capital_estimated": true,
+    "fermentation_tonnage_kt": null,
+    "production_bases": [],
+    "note": "院士领衔的稀有人参皂苷与高价值天然产物从头合成代表，其天然产物生物制造示范线已入选国家级生物制造中试平台",
+    "confidence": "verified",
+    "source_tag": "36氪 / 投中网 / 国家级中试平台名单"
+  },
+  {
+    "id": "qihan-bio",
+    "name": "启函生物",
+    "full_name": "杭州启函生物科技有限公司（Qihan Biotech）",
+    "tier": "core_native",
+    "founded_year": 2017,
+    "hq_city": "杭州",
+    "hq_province": "浙江",
+    "hq_district_or_park": "杭州市滨江区",
+    "hq_lon": 120.212,
+    "hq_lat": 30.208,
+    "sub_tracks": [
+      "biomed_sanctuary",
+      "enabling_campus"
+    ],
+    "core_products": [
+      "基因编辑异种移植器官",
+      "通用型CAR-T/iPSC细胞治疗产品"
+    ],
+    "chassis_or_tech": "高通量CRISPR多基因编辑与哺乳动物合成生物学平台（杨璐菡与George Church联合创立）",
+    "funding_stage": "Pre-B轮超亿元（累计超1亿美元，红杉/礼来亚洲/经纬）",
+    "listed_ticker": null,
+    "capital_rmb_100m": 30.0,
+    "capital_estimated": true,
+    "fermentation_tonnage_kt": null,
+    "production_bases": [],
+    "note": "合成生物学大牛George Church与杨璐菡博士联合创立的明星独角兽潜力企业，国内高通量多基因编辑与异种移植赛道绝对标杆",
+    "confidence": "verified",
+    "source_tag": "36氪 / 投资界 / 启函生物官网"
+  },
+  {
+    "id": "yuanqi-hesheng",
+    "name": "元启合生",
+    "full_name": "北京元启合生科技有限公司",
+    "tier": "core_native",
+    "founded_year": 2023,
+    "hq_city": "北京",
+    "hq_province": "北京",
+    "hq_district_or_park": "北京市东城区（2026年3月自武汉迁址北京）",
+    "hq_lon": 116.416,
+    "hq_lat": 39.928,
+    "sub_tracks": [
+      "enabling_campus",
+      "biomed_sanctuary"
+    ],
+    "core_products": [
+      "莱茵衣藻源复杂重组蛋白",
+      "临床营养蛋白",
+      "微藻CDMO平台"
+    ],
+    "chassis_or_tech": "光合微藻（莱茵衣藻）真核底盘 + AI蛋白质合成设计",
+    "funding_stage": "天使/战略轮（数千万元）",
+    "listed_ticker": null,
+    "capital_rmb_100m": 3.0,
+    "capital_estimated": true,
+    "fermentation_tonnage_kt": null,
+    "production_bases": [
+      {
+        "city": "武汉",
+        "province": "湖北",
+        "county_or_zone": "武汉光谷生物城早期研发中心",
+        "lon": 114.482,
+        "lat": 30.486,
+        "products": "莱茵衣藻底盘研发与中试协同节点",
+        "capacity_kt": null,
+        "status": "已投产"
+      }
+    ],
+    "note": "光合微藻底盘合成生物学新锐，2026年3月正式将总部由武汉迁入北京东城，构建京汉联动AI+衣藻重组蛋白CDMO平台",
+    "confidence": "verified",
+    "source_tag": "投资界 / 动脉网 / 2026工商变更"
+  },
+  {
+    "id": "agreen-bio",
+    "name": "绿氮生物",
+    "full_name": "北京绿氮生物科技有限公司",
+    "tier": "core_native",
+    "founded_year": 2021,
+    "hq_city": "北京",
+    "hq_province": "北京",
+    "hq_district_or_park": "北京市海淀区",
+    "hq_lon": 116.312,
+    "hq_lat": 39.985,
+    "sub_tracks": [
+      "agri_green_grove"
+    ],
+    "core_products": [
+      "合成生物固氮微生物菌剂",
+      "绿色生物氮肥替代方案"
+    ],
+    "chassis_or_tech": "AI高通量筛选 + 合成生物固氮基因回路重构 + 活菌智能发酵",
+    "funding_stage": "种子轮（源码资本）",
+    "listed_ticker": null,
+    "capital_rmb_100m": 1.5,
+    "capital_estimated": true,
+    "fermentation_tonnage_kt": null,
+    "production_bases": [],
+    "note": "对标Pivot Bio的中国合成生物固氮代表初创，获源码资本投资，以工程固氮微生物降低化肥碳排放",
+    "confidence": "verified",
+    "source_tag": "36氪 / 界面新闻 / 绿氮生物官网"
+  },
+  {
+    "id": "cellx-bio",
+    "name": "食未科技",
+    "full_name": "上海食未科技有限公司（CellX）",
+    "tier": "core_native",
+    "founded_year": 2020,
+    "hq_city": "上海",
+    "hq_province": "上海",
+    "hq_district_or_park": "上海市浦东新区/平湖中试协同",
+    "hq_lon": 121.585,
+    "hq_lat": 31.212,
+    "sub_tracks": [
+      "agri_green_grove"
+    ],
+    "core_products": [
+      "细胞培养肉（猪肉/牛肉）",
+      "无血清低成本细胞培养基",
+      "替代蛋白食品"
+    ],
+    "chassis_or_tech": "动物干细胞高密度悬浮培养 + 千升吨级细胞培养肉生物反应器中试工艺",
+    "funding_stage": "A+轮（累计融资近2亿元）",
+    "listed_ticker": null,
+    "capital_rmb_100m": 8.0,
+    "capital_estimated": true,
+    "fermentation_tonnage_kt": null,
+    "production_bases": [],
+    "note": "国内细胞培养肉领域极具人气的领军初创，建成国内首个千升吨级细胞培养肉中试工厂（FX），推动替代蛋白成本大幅下探",
+    "confidence": "verified",
+    "source_tag": "36氪 / 财联社 / FoodTalks"
+  },
+  {
+    "id": "ruijiming-bio",
+    "name": "瑞吉明生物",
+    "full_name": "瑞吉明（山东）生物科技有限公司",
+    "tier": "core_native",
+    "founded_year": 2019,
+    "hq_city": "烟台",
+    "hq_province": "山东",
+    "hq_district_or_park": "烟台高新区/蓝色药谷",
+    "hq_lon": 121.448,
+    "hq_lat": 37.464,
+    "sub_tracks": [
+      "beauty_health_plaza",
+      "biomed_sanctuary"
+    ],
+    "core_products": [
+      "生物合成PDRN(多聚脱氧核糖核苷酸)",
+      "PN再生医学核酸原料",
+      "三文鱼针核心原料"
+    ],
+    "chassis_or_tech": "海洋核酸提取升级至合成生物学法绿色制备PDRN/核酸原料",
+    "funding_stage": "A+轮（2026年楚昌基金/水羊股份/汇熙产投）",
+    "listed_ticker": null,
+    "capital_rmb_100m": 6.0,
+    "capital_estimated": true,
+    "fermentation_tonnage_kt": null,
+    "production_bases": [],
+    "note": "小红书医美再生材料“三文鱼针/PDRN”高热度上游原料代表，获水羊股份战略入股及2026年新一轮数千万元融资，加速向合成生物法PDRN迭代",
+    "confidence": "verified",
+    "source_tag": "动脉网 / 企查查 / 2026融资披露"
+  },
+  {
+    "id": "bestzyme",
+    "name": "百斯杰",
+    "full_name": "南京百斯杰生物工程有限公司（金斯瑞旗下）",
+    "tier": "biomanuf_leader",
+    "founded_year": 2013,
+    "hq_city": "南京",
+    "hq_province": "江苏",
+    "hq_district_or_park": "江宁区科学园",
+    "hq_lon": 118.885,
+    "hq_lat": 31.928,
+    "sub_tracks": [
+      "enabling_campus",
+      "amino_ferment_zone",
+      "beauty_health_plaza"
+    ],
+    "core_products": [
+      "巴西甜蛋白Mellia(获FDA GRAS)",
+      "工业酶与洗涤酶",
+      "饲料酶",
+      "酶催化医药原料"
+    ],
+    "chassis_or_tech": "金斯瑞基因合成底座 + Synesis合成生物学平台 + AI酶设计",
+    "funding_stage": "金斯瑞生物科技(01548.HK)控股子公司（高瓴等参投）",
+    "listed_ticker": null,
+    "capital_rmb_100m": 30.0,
+    "capital_estimated": true,
+    "fermentation_tonnage_kt": 35.0,
+    "production_bases": [
+      {
+        "city": "济南",
+        "province": "山东",
+        "county_or_zone": "济南百斯杰智能生物制造基地",
+        "lon": 117.195,
+        "lat": 36.682,
+        "products": "全球首条专为甜蛋白设计的智能化产线及大型工业酶制剂发酵基地",
+        "capacity_kt": 35.0,
+        "status": "已投产"
+      }
+    ],
+    "note": "金斯瑞旗下合成生物工业转化核心载体，打造“南京研发总部 ➔ 济南大型智造基地”双翼布局，其甜蛋白Mellia获美国FDA GRAS认证",
+    "confidence": "verified",
+    "source_tag": "金斯瑞公告 / 百斯杰官网"
+  },
+  {
+    "id": "wecare-probiotics",
+    "name": "微康益生菌",
+    "full_name": "微康益生菌（苏州）股份有限公司",
+    "tier": "biomanuf_leader",
+    "founded_year": 2013,
+    "hq_city": "苏州",
+    "hq_province": "江苏",
+    "hq_district_or_park": "吴江经济技术开发区",
+    "hq_lon": 120.688,
+    "hq_lat": 31.148,
+    "sub_tracks": [
+      "beauty_health_plaza",
+      "agri_green_grove"
+    ],
+    "core_products": [
+      "功能性益生菌原菌粉",
+      "酸奶发酵剂菌种",
+      "后生元与农业有益微生物"
+    ],
+    "chassis_or_tech": "微生物组学AI筛选 + 超高密度发酵与多重包埋冻干工艺",
+    "funding_stage": "IPO辅导/多轮机构投资",
+    "listed_ticker": null,
+    "capital_rmb_100m": 45.0,
+    "capital_estimated": true,
+    "fermentation_tonnage_kt": 5.0,
+    "production_bases": [
+      {
+        "city": "漯河",
+        "province": "河南",
+        "county_or_zone": "漯河食品产业园（微康益生菌漯河基地与研究院）",
+        "lon": 114.046,
+        "lat": 33.581,
+        "products": "食品级益生菌发酵剂与高密度菌粉规模化智造基地",
+        "capacity_kt": 2.5,
+        "status": "已投产"
+      }
+    ],
+    "note": "益生菌原菌粉产能位居全球前列，突破国产发酵菌种“芯片”卡脖子技术，形成“苏州总部研发 ➔ 河南漯河中原食品产业基地”跨省布局",
+    "confidence": "verified",
+    "source_tag": "微康益生菌官网 / 港交所及行业研报"
+  },
+  {
+    "id": "sunhy-bio",
+    "name": "武汉新华扬",
+    "full_name": "武汉新华扬生物股份有限公司（Sunhy）",
+    "tier": "biomanuf_leader",
+    "founded_year": 2000,
+    "hq_city": "武汉",
+    "hq_province": "湖北",
+    "hq_district_or_park": "东湖新技术开发区（光谷生物城）",
+    "hq_lon": 114.488,
+    "hq_lat": 30.492,
+    "sub_tracks": [
+      "amino_ferment_zone",
+      "agri_green_grove"
+    ],
+    "core_products": [
+      "饲用/工业生物酶制剂",
+      "微生态发酵制剂",
+      "功能性生物蛋白"
+    ],
+    "chassis_or_tech": "工业微生物高效表达系统 + 院士合资平台(华扬科睿)合成生物酶改造",
+    "funding_stage": "拟上市/产业资本战略投资",
+    "listed_ticker": null,
+    "capital_rmb_100m": 25.0,
+    "capital_estimated": true,
+    "fermentation_tonnage_kt": 40.0,
+    "production_bases": [
+      {
+        "city": "宜春",
+        "province": "江西",
+        "county_or_zone": "江西新华扬生物发酵生产基地",
+        "lon": 114.392,
+        "lat": 27.804,
+        "products": "大型生物酶制剂与微生态发酵规模化产线",
+        "capacity_kt": 25.0,
+        "status": "已投产"
+      }
+    ],
+    "note": "华中地区老牌生物酶制剂与微生态发酵龙头，扎根武汉光谷生物城并与院士团队合资成立华扬科睿深化合成生物布局",
+    "confidence": "verified",
+    "source_tag": "武汉市政府 / 36氪 / 新华扬官网"
+  },
+  {
+    "id": "fuxiang-pharma",
+    "name": "富祥药业",
+    "full_name": "江西富祥药业股份有限公司",
+    "tier": "biomanuf_leader",
+    "founded_year": 2002,
+    "hq_city": "景德镇",
+    "hq_province": "江西",
+    "hq_district_or_park": "昌江区鱼丽工业区",
+    "hq_lon": 117.168,
+    "hq_lat": 29.265,
+    "sub_tracks": [
+      "agri_green_grove",
+      "biomed_sanctuary"
+    ],
+    "core_products": [
+      "微生物蛋白（丝状真菌蛋白/酵母蛋白）",
+      "舒巴坦系列医药中间体",
+      "合成生物发酵产线"
+    ],
+    "chassis_or_tech": "医药级大规模发酵工业底座 + 丝状真菌/酵母微生物蛋白绿色生物制造",
+    "funding_stage": "深交所创业板上市",
+    "listed_ticker": "300497.SZ",
+    "capital_rmb_100m": 60.0,
+    "capital_estimated": false,
+    "fermentation_tonnage_kt": 20.0,
+    "production_bases": [],
+    "note": "雪球/A股高关注合成生物转型代表，微生物蛋白入选工信部首批“生物制造标志性产品”，正推进年产20万吨微生物蛋白及资源综合利用项目",
+    "confidence": "verified",
+    "source_tag": "雪球 / 上市公司公告 / 工信部标志性产品名单"
+  },
+  {
+    "id": "opm-bio",
+    "name": "奥浦迈",
+    "full_name": "上海奥浦迈生物科技股份有限公司（OPM Biosciences）",
+    "tier": "ecosystem_ext",
+    "founded_year": 2013,
+    "hq_city": "上海",
+    "hq_province": "上海",
+    "hq_district_or_park": "浦东新区张江国际医学园区",
+    "hq_lon": 121.622,
+    "hq_lat": 31.132,
+    "sub_tracks": [
+      "enabling_campus",
+      "biomed_sanctuary"
+    ],
+    "core_products": [
+      "无血清细胞培养基",
+      "绿色合成琼脂糖介质",
+      "端到端生物药CDMO"
+    ],
+    "chassis_or_tech": "高端细胞培养基配方研发 + 生物制造上游耗材国产替代",
+    "funding_stage": "上交所科创板上市",
+    "listed_ticker": "688293.SH",
+    "capital_rmb_100m": 48.0,
+    "capital_estimated": false,
+    "fermentation_tonnage_kt": null,
+    "production_bases": [
+      {
+        "city": "苏州(太仓)",
+        "province": "江苏",
+        "county_or_zone": "太仓绿色合成琼脂糖生产基地",
+        "lon": 121.132,
+        "lat": 31.458,
+        "products": "高品质绿色合成琼脂糖与上游生物工艺介质基地",
+        "capacity_kt": null,
+        "status": "已投产"
+      }
+    ],
+    "note": "雪球/科创板生物制造上游“卖铲人”龙头，覆盖细胞培养基与绿色合成琼脂糖，支撑重组蛋白、细胞培养肉与生物药规模化生产",
+    "confidence": "verified",
+    "source_tag": "雪球 / 科创板年报"
+  },
+  {
+    "id": "biolink-sh",
+    "name": "百林科",
+    "full_name": "百林科医药科技（上海）有限公司（BioLink）",
+    "tier": "ecosystem_ext",
+    "founded_year": 2020,
+    "hq_city": "上海",
+    "hq_province": "上海",
+    "hq_district_or_park": "临港新片区/张江科学城",
+    "hq_lon": 121.912,
+    "hq_lat": 30.892,
+    "sub_tracks": [
+      "enabling_campus"
+    ],
+    "core_products": [
+      "生物反应器与一次性配储液系统",
+      "层析填料与纯化柱",
+      "超滤膜包"
+    ],
+    "chassis_or_tech": "生物制造上下游关键工艺装备与分离纯化耗材全套国产替代",
+    "funding_stage": "A+轮及战略轮（凯辉/凯莱英/深创投/海望，数亿元）",
+    "listed_ticker": null,
+    "capital_rmb_100m": 25.0,
+    "capital_estimated": true,
+    "fermentation_tonnage_kt": null,
+    "production_bases": [
+      {
+        "city": "兰州",
+        "province": "甘肃",
+        "county_or_zone": "兰州高新区百林科耗材制造基地",
+        "lon": 103.882,
+        "lat": 36.058,
+        "products": "层析介质与生物工艺核心耗材规模化制造基地",
+        "capacity_kt": null,
+        "status": "已投产"
+      }
+    ],
+    "note": "国内生物工艺装备与耗材高人气“卖水人”，获凯莱英产业基金、深创投、凯辉基金等数亿元投资，解决生物制造纯化分离卡脖子环节",
+    "confidence": "verified",
+    "source_tag": "36氪 / 投资界 / 百林科官网"
+  },
+  {
+    "id": "boen-group",
+    "name": "播恩集团",
+    "full_name": "播恩集团股份有限公司",
+    "tier": "ecosystem_ext",
+    "founded_year": 2006,
+    "hq_city": "广州",
+    "hq_province": "广东",
+    "hq_district_or_park": "白云区播恩创新总部",
+    "hq_lon": 113.273,
+    "hq_lat": 23.235,
+    "sub_tracks": [
+      "agri_green_grove"
+    ],
+    "core_products": [
+      "合成生物发酵蛋白饲料",
+      "四驱双酸发酵料",
+      "幼小动物精准营养预混料"
+    ],
+    "chassis_or_tech": "合成生物学与微生物固态/液态发酵重构优质饲用蛋白，实现减豆粕减鱼粉",
+    "funding_stage": "深交所主板上市",
+    "listed_ticker": "001366.SZ",
+    "capital_rmb_100m": 22.0,
+    "capital_estimated": false,
+    "fermentation_tonnage_kt": 150.0,
+    "production_bases": [
+      {
+        "city": "赣州",
+        "province": "江西",
+        "county_or_zone": "赣州经开区播恩生物饲料制造基地",
+        "lon": 114.935,
+        "lat": 25.831,
+        "products": "核心生物发酵饲料与预混料基地（注册总部）",
+        "capacity_kt": 90.0,
+        "status": "已投产"
+      },
+      {
+        "city": "湖州(长兴)",
+        "province": "浙江",
+        "county_or_zone": "长兴播恩生物制造基地",
+        "lon": 119.911,
+        "lat": 31.026,
+        "products": "华东生物发酵蛋白与精准营养饲料基地",
+        "capacity_kt": 60.0,
+        "status": "已投产"
+      }
+    ],
+    "note": "雪球/A股合成生物农业应用热门标的，以“广州创新总部 ➔ 赣州/长兴等制造基地”推进发酵蛋白替代豆粕鱼粉",
+    "confidence": "verified",
+    "source_tag": "雪球 / 上市公司年报"
+  },
+  {
+    "id": "correctsequence",
+    "name": "正序生物",
+    "full_name": "上海正序生物科技有限公司（CorrectSequence）",
+    "tier": "ecosystem_ext",
+    "founded_year": 2020,
+    "hq_city": "上海",
+    "hq_province": "上海",
+    "hq_district_or_park": "浦东新区张江（上海科技大学孵化）",
+    "hq_lon": 121.592,
+    "hq_lat": 31.178,
+    "sub_tracks": [
+      "enabling_campus",
+      "biomed_sanctuary"
+    ],
+    "core_products": [
+      "变形式碱基编辑器tBE",
+      "CS-101地中海贫血基因编辑疗法",
+      "代谢疾病基因编辑管线"
+    ],
+    "chassis_or_tech": "上科大原创自主知识产权变形式碱基编辑（tBE）底层基因编辑工具",
+    "funding_stage": "A+轮超亿元（上海国投孚腾/博裕/礼来亚洲/红杉）",
+    "listed_ticker": null,
+    "capital_rmb_100m": 25.0,
+    "capital_estimated": true,
+    "fermentation_tonnage_kt": null,
+    "production_bases": [],
+    "note": "中国原创碱基编辑（tBE）明星企业，上科大孵化，CS-101临床治愈β-地贫进展领跑全球，获博裕、礼来亚洲、红杉中国及上海国投连续重注",
+    "confidence": "verified",
+    "source_tag": "36氪 / 动脉网 / 2024-08融资"
+  },
+  {
+    "id": "biocytogen",
+    "name": "百奥赛图",
+    "full_name": "百奥赛图（北京）医药科技股份有限公司",
+    "tier": "ecosystem_ext",
+    "founded_year": 2009,
+    "hq_city": "北京",
+    "hq_province": "北京",
+    "hq_district_or_park": "大兴生物医药产业基地",
+    "hq_lon": 116.298,
+    "hq_lat": 39.685,
+    "sub_tracks": [
+      "enabling_campus",
+      "biomed_sanctuary"
+    ],
+    "core_products": [
+      "基因编辑人源化模式动物",
+      "全人抗体RenMice平台",
+      "“千鼠万抗”抗体发现平台"
+    ],
+    "chassis_or_tech": "高通量基因编辑底盘工程 + 全人抗体小鼠平台",
+    "funding_stage": "港交所主板上市",
+    "listed_ticker": "02315.HK",
+    "capital_rmb_100m": 55.0,
+    "capital_estimated": false,
+    "fermentation_tonnage_kt": null,
+    "production_bases": [
+      {
+        "city": "南通(海门)",
+        "province": "江苏",
+        "county_or_zone": "海门临江新区生物医药科技创业园",
+        "lon": 121.258,
+        "lat": 31.895,
+        "products": "超大规模基因编辑模式动物繁育与临床前研发基地",
+        "capacity_kt": null,
+        "status": "已投产"
+      }
+    ],
+    "note": "雪球/港股基因编辑上游“卖铲人”标杆，以“北京大兴总部 ➔ 江苏海门超大规模基地”向全球跨国药企反销基因编辑模式动物与全人抗体库",
+    "confidence": "verified",
+    "source_tag": "雪球 / 港交所年报 / 36氪"
   }
 ]
