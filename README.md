@@ -1,7 +1,11 @@
 # 中国合成生物学地图 · China SynBio Civ (v1.1)
 
+**中文** | [English](README.en.md)
+
 **在线体验（Live）**：[https://hahajinjiaodawang.github.io/china-synbio-civ/](https://hahajinjiaodawang.github.io/china-synbio-civ/)  
 **开源仓库**：[https://github.com/hahajinjiaodawang/china-synbio-civ](https://github.com/hahajinjiaodawang/china-synbio-civ) · **最新版本**：[v1.1.0](https://github.com/hahajinjiaodawang/china-synbio-civ/releases/tag/v1.1.0)（对标《生物制造产业发展“十五五”规划》扩充版）
+
+> **English Summary**: An interactive 4X strategy-style hex map of **China's Synthetic Biology & Biomanufacturing ecosystem** (121 companies, 34 national labs/wonders, 42 parks & MIIT pilot platforms, 72 cross-provincial R&D-to-fermentation trade routes, and 13 data lenses), adapted from Andrej Karpathy's MIT-licensed [usaciv](https://karpathy.ai/usaciv/) and updated for China's *15th Five-Year Plan for Biomanufacturing*. Read the full **[English README →](README.en.md)**.
 
 基于 **Andrej Karpathy** 开源项目 **[usaciv](https://karpathy.ai/usaciv/)**（MIT License）的方法论与六边形网格架构，结合四部门联合印发的 **《生物制造产业发展“十五五”规划》（工信部联规〔2026〕227号）** 重点赛道，将中国境内（含大陆 31 省市区、香港、澳门、台湾省及南海诸岛附图）截至 2026 年 12 月的合成生物学与生物制造产业数据可视化为一座可交互的 4X 策略地图。
 
