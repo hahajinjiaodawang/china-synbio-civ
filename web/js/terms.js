@@ -6,15 +6,15 @@ export const SCOPES = [
 ];
 
 export const YIELDS = [
-  { key: "science", emoji: "🧪", color: "#6fb6e8", civ: "科技", industry: "科研", unit: "分",
+  { key: "science", emoji: "🧪", color: "#6fb6e8", colorLight: "#1d4ed8", civ: "科技", industry: "科研", unit: "分",
     desc: "科研奇观分值/10 之和 + 总部企业数（AI/基因使能类企业计 3）。" },
-  { key: "gold", emoji: "💰", color: "#e8c55a", civ: "金币", industry: "资本", unit: "亿元",
+  { key: "gold", emoji: "💰", color: "#e8c55a", colorLight: "#b45309", civ: "金币", industry: "资本", unit: "亿元",
     desc: "总部企业市值（上市）或按融资轮次估算的资本规模（未上市）之和；未知不计。" },
-  { key: "production", emoji: "⚙️", color: "#e08a4a", civ: "生产力", industry: "产能", unit: "千吨/年",
+  { key: "production", emoji: "⚙️", color: "#e08a4a", colorLight: "#c2410c", civ: "生产力", industry: "产能", unit: "千吨/年",
     desc: "位于此地的生产基地披露产能之和；无基地明细的企业产能记在总部。" },
-  { key: "food", emoji: "🌽", color: "#9bc85a", civ: "粮草", industry: "原料", unit: "指数",
+  { key: "food", emoji: "🌽", color: "#9bc85a", colorLight: "#3f6212", civ: "粮草", industry: "原料", unit: "指数",
     desc: "所在省份糖源原料禀赋指数（0–100）。" },
-  { key: "culture", emoji: "🏛️", color: "#c58ae0", civ: "声望", industry: "集群", unit: "分",
+  { key: "culture", emoji: "🏛️", color: "#c58ae0", colorLight: "#6d28d9", civ: "声望", industry: "集群", unit: "分",
     desc: "园区/中试平台×2 + 总部企业数 + 科研奇观数。" },
 ];
 
@@ -28,9 +28,9 @@ export const TRACKS = {
 };
 
 export const TIERS = {
-  core_native: { civ: "原生部落", industry: "纯正原生", color: "#4fd1c5" },
-  biomanuf_leader: { civ: "工业王国", industry: "生物制造龙头", color: "#e8c55a" },
-  ecosystem_ext: { civ: "盟邦", industry: "广义生态", color: "#b0a8d8" },
+  core_native: { civ: "原生部落", industry: "纯正原生", color: "#4fd1c5", colorLight: "#0f766e" },
+  biomanuf_leader: { civ: "工业王国", industry: "生物制造龙头", color: "#e8c55a", colorLight: "#b45309" },
+  ecosystem_ext: { civ: "盟邦", industry: "广义生态", color: "#b0a8d8", colorLight: "#5b21b6" },
 };
 
 export const SITES = {
@@ -54,3 +54,4 @@ export const PARK_TYPE = {
 };
 
 export const t = (obj, mode) => (obj ? obj[mode] ?? obj.industry ?? obj.civ : "");
+export const tc = (obj, mode) => (obj ? ((mode === "industry" && obj.colorLight) ? obj.colorLight : obj.color) : "");

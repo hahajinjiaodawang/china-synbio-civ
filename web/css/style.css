@@ -268,3 +268,169 @@ html, body {
 @media (max-width: 820px) {
   .detail-panel { width: calc(100vw - 24px); bottom: 66px; }
 }
+
+/* ============================================================================
+   Investor & Academic Atlas Theme (📊 投研学术版)
+   Clean institutional cartography inspired by Nature / The Economist / McKinsey
+   ============================================================================ */
+body.theme-academic {
+  --bg: #e4ebf3;
+  --panel: rgba(255, 255, 255, 0.94);
+  --panel-solid: #ffffff;
+  --border: rgba(15, 23, 42, 0.14);
+  --border-hi: rgba(30, 58, 138, 0.55);
+  --gold: #1e3a8a;
+  --gold-dim: #475569;
+  --ink: #0f172a;
+  --muted: #475569;
+  --accent: #0f766e;
+  --danger: #dc2626;
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.10);
+}
+
+body.theme-academic #topbar {
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.12);
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+}
+body.theme-academic .brand:hover { background: rgba(30, 58, 138, 0.06); }
+body.theme-academic .brand-emblem {
+  background: linear-gradient(135deg, #1e3a8a, #0f766e);
+  border-color: rgba(30, 58, 138, 0.3);
+}
+body.theme-academic .brand-text {
+  font-family: var(--font);
+  letter-spacing: -0.2px;
+}
+
+body.theme-academic .yield-chip {
+  background: #f8fafc;
+  border-color: rgba(15, 23, 42, 0.1);
+}
+body.theme-academic .yield-chip:hover {
+  background: rgba(30, 58, 138, 0.07);
+  border-color: var(--border-hi);
+}
+
+body.theme-academic .seg-group {
+  background: #f1f5f9;
+  border-color: rgba(15, 23, 42, 0.12);
+}
+body.theme-academic .seg-btn { color: #475569; }
+body.theme-academic .seg-btn:hover { color: #0f172a; }
+body.theme-academic .seg-btn.active {
+  background: #ffffff;
+  color: #1e3a8a;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+}
+
+body.theme-academic .mode-btn {
+  background: #1e3a8a;
+  color: #ffffff;
+  border-color: #1e3a8a;
+  font-weight: 600;
+}
+body.theme-academic .mode-btn:hover {
+  background: #172554;
+  border-color: #172554;
+}
+
+body.theme-academic #search-input {
+  background: #f8fafc;
+  border-color: rgba(15, 23, 42, 0.16);
+  color: #0f172a;
+}
+body.theme-academic #search-input:focus {
+  background: #ffffff;
+  border-color: #1e3a8a;
+}
+body.theme-academic .search-kbd {
+  border-color: rgba(15, 23, 42, 0.18);
+  color: #64748b;
+}
+body.theme-academic .sr-item:hover { background: rgba(30, 58, 138, 0.08); }
+
+body.theme-academic .btn {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.15);
+  color: #0f172a;
+}
+body.theme-academic .btn:hover {
+  background: rgba(30, 58, 138, 0.06);
+  border-color: #1e3a8a;
+  color: #1e3a8a;
+}
+
+body.theme-academic .layer-row { border-bottom-color: rgba(15, 23, 42, 0.08); }
+body.theme-academic .style-seg {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 10px;
+}
+.style-seg {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 10px;
+}
+.style-opt {
+  border: 1px solid var(--border); background: rgba(255, 255, 255, 0.04); color: var(--muted);
+  padding: 5px 6px; border-radius: 5px; font-size: 11.5px; cursor: pointer; font-family: inherit;
+  text-align: center; transition: all 0.15s;
+}
+.style-opt.active {
+  background: rgba(232, 197, 90, 0.2); border-color: var(--gold); color: var(--gold); font-weight: 600;
+}
+body.theme-academic .style-opt {
+  background: #f8fafc; border-color: rgba(15, 23, 42, 0.14); color: #475569;
+}
+body.theme-academic .style-opt.active {
+  background: #1e3a8a; border-color: #1e3a8a; color: #ffffff;
+}
+
+body.theme-academic .tooltip {
+  background: rgba(255, 255, 255, 0.97);
+  border-color: rgba(30, 58, 138, 0.28);
+  color: #0f172a;
+}
+
+body.theme-academic .icon-btn {
+  background: #f8fafc; border-color: rgba(15, 23, 42, 0.16); color: #334155;
+}
+body.theme-academic .stat-box {
+  background: #f8fafc; border-color: rgba(15, 23, 42, 0.1);
+}
+body.theme-academic .sec-h {
+  border-bottom-color: rgba(30, 58, 138, 0.16);
+}
+body.theme-academic .pill {
+  background: #f8fafc; border-color: rgba(15, 23, 42, 0.14); color: #0f172a;
+}
+body.theme-academic .item-card {
+  background: #f8fafc; border-color: rgba(15, 23, 42, 0.1);
+}
+body.theme-academic .item-card.clickable:hover {
+  background: rgba(30, 58, 138, 0.05); border-color: var(--border-hi);
+}
+body.theme-academic .ic-note { color: #334155; }
+body.theme-academic .bar-track { background: rgba(15, 23, 42, 0.09); }
+
+body.theme-academic .lens-btn {
+  background: #f8fafc; border-color: rgba(15, 23, 42, 0.12); color: #1e293b;
+}
+body.theme-academic .lens-btn:hover {
+  border-color: #1e3a8a; color: #1e3a8a; background: rgba(30, 58, 138, 0.05);
+}
+body.theme-academic .lens-btn.active {
+  background: #1e3a8a; border-color: #1e3a8a; color: #ffffff;
+}
+body.theme-academic .leg-ramp { border-color: rgba(15, 23, 42, 0.15); }
+body.theme-academic .leg-cat {
+  background: #f8fafc; border-color: rgba(15, 23, 42, 0.12); color: #0f172a;
+}
+body.theme-academic .leg-cat.active {
+  border-color: #1e3a8a; background: rgba(30, 58, 138, 0.1);
+}
+body.theme-academic .leg-note { color: #9a3412; }
+
+body.theme-academic .modal { background: rgba(15, 23, 42, 0.42); }
+body.theme-academic .modal-card p,
+body.theme-academic .modal-card li { color: #334155; }
+body.theme-academic .tbl th,
+body.theme-academic .tbl td { border-bottom-color: rgba(15, 23, 42, 0.1); }
+body.theme-academic .tbl tr.click-row:hover td { background: rgba(30, 58, 138, 0.06); }

@@ -1,7 +1,7 @@
 // China SynBio Civ — main application controller (zero-build ES modules).
 import { Camera } from "./camera.js";
 import { prepareWorld, computeLensColors, renderFrame, hitTestRoute } from "./render.js";
-import { SCOPES, YIELDS, TRACKS, TIERS, SITES, WONDER_KIND, PARK_TYPE, t } from "./terms.js";
+import { SCOPES, YIELDS, TRACKS, TIERS, SITES, WONDER_KIND, PARK_TYPE, t, tc } from "./terms.js";
 
 const SCOPE_TIERS = {
   core_native: new Set(["core_native"]),
@@ -14,7 +14,7 @@ const QUICK_LENSES = ["density", "capital", "track", "capacity", "feedstock", "p
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const fmtNum = (v, unit = "") => (v == null ? "—" : `${Number(v).toLocaleString("zh-CN", { maximumFractionDigits: 1 })}${unit ? " " + unit : ""}`);
 
-const DATA_VER = "1.1.2";
+const DATA_VER = "1.2.0";
 
 async function loadAll() {
   const names = ["world", "inset", "cities", "provinces", "companies", "sites", "trade", "nation", "lenses", "sources"];
@@ -52,9 +52,22 @@ function updateScopeDerived() {
   const tiers = SCOPE_TIERS[state.scope];
   state.activeRoutes = data.trade.routes.filter((r) => tiers.has(r.tier));
   const lens = state.lensId ? data.lenses.lenses.find((l) => l.id === state.lensId) : null;
-  state.lensRgba = computeLensColors(world, lens, state.scope, state.lensCatFilter);
+  state.lensRgba = computeLensColors(world, lens, state.scope, state.lensCatFilter, state.mode === "industry");
   renderTopbar();
   renderLayersMenu();
+  renderLegend();
+  if (state.detailOpen) renderDetail();
+  requestDraw();
+}
+
+function setMode(nextMode) {
+  state.mode = nextMode;
+  document.body.classList.toggle("theme-academic", nextMode === "industry");
+  const lens = state.lensId ? data.lenses.lenses.find((l) => l.id === state.lensId) : null;
+  state.lensRgba = computeLensColors(world, lens, state.scope, state.lensCatFilter, nextMode === "industry");
+  renderTopbar();
+  renderLayersMenu();
+  renderLensDock();
   renderLegend();
   if (state.detailOpen) renderDetail();
   requestDraw();
@@ -64,7 +77,7 @@ function setLens(id) {
   state.lensId = id;
   state.lensCatFilter = null;
   const lens = id ? data.lenses.lenses.find((l) => l.id === id) : null;
-  state.lensRgba = computeLensColors(world, lens, state.scope, null);
+  state.lensRgba = computeLensColors(world, lens, state.scope, null, state.mode === "industry");
   renderLensDock();
   renderLegend();
   document.getElementById("lens-picker").hidden = true;
@@ -83,7 +96,7 @@ function renderTopbar() {
     const val = ny[y.key];
     return `<div class="yield-chip" data-yield="${y.key}" title="${esc(t(y, m))}：${esc(y.desc)}（点击查看全国排行）">
       <span>${y.emoji}</span>
-      <span class="yield-val" style="color:${y.color}">${fmtNum(val)}</span>
+      <span class="yield-val" style="color:${tc(y, m)}">${fmtNum(val)}</span>
       <span class="yield-lbl">${esc(t(y, m))}</span>
     </div>`;
   }).join("");
@@ -103,7 +116,7 @@ function renderTopbar() {
   // Mode toggle
   const mb = document.getElementById("btn-mode");
   mb.className = `mode-btn ${m}`;
-  mb.textContent = m === "civ" ? "🎮 文明" : "📊 产业";
+  mb.textContent = m === "civ" ? "🎮 文明" : "📊 投研";
 }
 
 // ---------------------------------------------------------------- UI: Layers menu
@@ -111,15 +124,23 @@ function renderLayersMenu() {
   const m = state.mode;
   const el = document.getElementById("layers-pop");
   const rows = [
-    ["trade", `🐪 ${t(SITES.route, m)} (${state.activeRoutes.length})`],
-    ["wonders", `🏛️ ${t(SITES.wonder, m)} (${data.sites.wonders.length})`],
-    ["forts", `🏰 ${t(SITES.fort, m)} (${data.sites.forts.length})`],
-    ["parks", `🏕️ ${t(SITES.park, m)} (${data.sites.parks.length})`],
+    ["trade", `${m === "civ" ? "🐪" : "↗"} ${t(SITES.route, m)} (${state.activeRoutes.length})`],
+    ["wonders", `${m === "civ" ? "🏛️" : "■"} ${t(SITES.wonder, m)} (${data.sites.wonders.length})`],
+    ["forts", `${m === "civ" ? "🏰" : "◆"} ${t(SITES.fort, m)} (${data.sites.forts.length})`],
+    ["parks", `${m === "civ" ? "🏕️" : "●"} ${t(SITES.park, m)} (${data.sites.parks.length})`],
     ["borders", "🗺️ 省界与省名"],
   ];
-  el.innerHTML = `<div class="pop-title">地图图层开关</div>` + rows.map(([k, lbl]) =>
+  el.innerHTML = `<div class="pop-title">地图视觉形态</div>
+    <div class="style-seg">
+      <button class="style-opt ${m === "civ" ? "active" : ""}" data-style="civ">🎮 文明战棋</button>
+      <button class="style-opt ${m === "industry" ? "active" : ""}" data-style="industry">📊 投研学术</button>
+    </div>
+    <div class="pop-title">地图图层开关</div>` + rows.map(([k, lbl]) =>
     `<label class="layer-row"><span>${esc(lbl)}</span><input type="checkbox" data-layer="${k}" ${state.layers[k] ? "checked" : ""}></label>`
   ).join("");
+  el.querySelectorAll(".style-opt").forEach((btn) => {
+    btn.onclick = () => setMode(btn.dataset.style);
+  });
   el.querySelectorAll("input").forEach((inp) => {
     inp.onchange = () => { state.layers[inp.dataset.layer] = inp.checked; requestDraw(); };
   });
@@ -179,7 +200,7 @@ function renderLegend() {
     c.onclick = () => {
       const idx = Number(c.dataset.cat);
       state.lensCatFilter = state.lensCatFilter === idx ? null : idx;
-      state.lensRgba = computeLensColors(world, l, state.scope, state.lensCatFilter);
+      state.lensRgba = computeLensColors(world, l, state.scope, state.lensCatFilter, state.mode === "industry");
       renderLegend();
       requestDraw();
     };
@@ -269,7 +290,7 @@ function renderDetail() {
       <div class="stat-grid">
         ${YIELDS.slice(0, 4).map((ym) => `<div class="stat-box">
           <div class="stat-k">${ym.emoji} ${esc(t(ym, m))}</div>
-          <div class="stat-v" style="color:${ym.color}">${fmtNum(y[ym.key], ym.unit)}</div>
+          <div class="stat-v" style="color:${tc(ym, m)}">${fmtNum(y[ym.key], ym.unit)}</div>
         </div>`).join("")}
       </div>
       ${c.districts[s]?.length ? `<div class="sec-h"><span>${m === "civ" ? "特色区域 (Districts)" : "主导细分赛道 (区位商 LQ)"}</span></div>
@@ -283,7 +304,7 @@ function renderDetail() {
           return `<div class="item-card">
             <div class="ic-top">
               <span class="ic-name">${esc(co.name)}${co.listed_ticker ? ` <small style="color:var(--gold)">${esc(co.listed_ticker)}</small>` : ""}</span>
-              <span class="ic-tag" style="color:${ti.color};border-color:${ti.color}">${esc(t(ti, m))}</span>
+              <span class="ic-tag" style="color:${tc(ti, m)};border-color:${tc(ti, m)}">${esc(t(ti, m))}</span>
             </div>
             <div class="ic-meta">${esc((co.core_products || []).slice(0, 3).join(" · "))}</div>
             <div class="ic-meta">资本：${fmtNum(co.capital_rmb_100m, "亿元")}${co.capital_estimated ? " (估算)" : ""} · 产能：${fmtNum(co.fermentation_tonnage_kt, "千吨/年")}</div>
@@ -692,10 +713,7 @@ async function init() {
 
   document.getElementById("btn-home").onclick = () => { cam.fit(); requestDraw(); };
   document.getElementById("btn-mode").onclick = () => {
-    state.mode = state.mode === "civ" ? "industry" : "civ";
-    renderTopbar(); renderLayersMenu(); renderLensDock(); renderLegend();
-    if (state.detailOpen) renderDetail();
-    requestDraw();
+    setMode(state.mode === "civ" ? "industry" : "civ");
   };
   document.getElementById("btn-layers").onclick = () => {
     const p = document.getElementById("layers-pop");
