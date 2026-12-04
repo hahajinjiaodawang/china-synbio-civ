@@ -587,7 +587,7 @@ def build_lenses(G, companies, cities, site_out, endow):
                    "ramp": ["#1d2b3a", "#2f6b8f", "#4fb3bf", "#f2e394", "#f29e4c"],
                    "domain": pct_domain(dens["broad_bioeconomy"], floor=0.01), "values": dens,
                    "description": "每个六边形 70 km 范围内合成生物企业总部数量的高斯核平滑值。",
-                   "note": "当前为 v1.0 首发版本（收录 82 家核心与代表企业），后续可持续增量扩充。"})
+                   "note": "当前为 v1.1（“生物制造十五五规划”专题扩充版，收录 121 家企业与初创团队），后续可持续增量更新。"})
 
     cap = scoped(lambda s: kernel(G, comp_pts(s, lambda c: c.get("capital_rmb_100m") or 0), 80))
     lenses.append({"id": "capital", "group": "industry", "icon": "💰", "scoped": True,
@@ -735,16 +735,17 @@ def main():
     dump("sites.json", sites)
     dump("trade.json", {"version": 1, "rule": "企业研发/总部城市到其披露的异地生产基地（距离 ≥ 45 km 或跨省）。",
                         "path_note": "弧线仅连接起止点，不代表实际物流路线。", "routes": trade})
-    dump("nation.json", {**nation, "scopes": SCOPES, "tracks": TRACKS, "vintage": "数据截至 2026-12（v1.0）"})
+    dump("nation.json", {**nation, "scopes": SCOPES, "tracks": TRACKS, "vintage": "数据截至 2026-12（v1.1 · 十五五规划扩充版）"})
     dump("lenses.json", {"groups": [{"id": "industry", "name": "产业集聚"}, {"id": "manufacturing", "name": "制造与中试"},
                                     {"id": "knowledge", "name": "科研"}, {"id": "endowment", "name": "要素禀赋"}],
                          "lenses": lenses})
     dump("sources.json", [
         {"id": "usaciv", "title": "usaciv (Andrej Karpathy, MIT License)", "publisher": "Andrej Karpathy", "url": "https://karpathy.ai/usaciv/ (源码包: https://karpathy.ai/usaciv/usaciv-source.zip)", "used_for": "原版 4X 六边形策略地图方法论、Albers 等积六边形网格算法（hex.js / geo.py）与数据契约架构"},
+        {"id": "plan15", "title": "《生物制造产业发展“十五五”规划》（工信部联规〔2026〕227号）", "publisher": "工信部、国家发改委、教育部、中国科学院", "url": "https://www.miit.gov.cn", "used_for": "v1.1 重点赛道对标（非粮一碳原料、AI+生物制造、高性能生物反应器、植物底盘、三新食品、生物基材料与生物农业）"},
         {"id": "datav", "title": "DataV GeoAtlas 中国省级行政区划边界", "publisher": "阿里云 DataV", "url": "https://geo.datav.aliyun.com/areas_v3/bound/100000_full.json", "used_for": "省界、台湾省、港澳、南海诸岛与断续线"},
         {"id": "etopo", "title": "ETOPO1 Global Relief Model (via ERDDAP)", "publisher": "NOAA NCEI", "url": "https://coastwatch.pfeg.noaa.gov/erddap/griddap/etopo180.html", "used_for": "海拔、起伏、海陆判别（Public Domain）"},
         {"id": "ne", "title": "Natural Earth 1:50m rivers & lakes", "publisher": "Natural Earth", "url": "https://www.naturalearthdata.com", "used_for": "河流与湖泊（Public Domain）"},
-        {"id": "stage2", "title": "中国合成生物学企业/平台/省级禀赋数据集 v1.0", "publisher": "本项目整理（公开报道、年报、工信部公示文件、权威榜单）", "url": "data/raw/*.csv", "used_for": "城市产出、特色区域、奇观、中试要塞、跨省研产商路与专题透镜"},
+        {"id": "stage2", "title": "中国合成生物学企业/平台/省级禀赋数据集 v1.1", "publisher": "本项目整理（公开报道、年报、工信部公示文件、权威榜单）", "url": "data/raw/*.csv", "used_for": "城市产出、特色区域、奇观、中试要塞、跨省研产商路与专题透镜"},
     ])
     land = sum(1 for o in G["owner"] if o >= 0)
     print(f"done: {land} China land hexes, {len(cities)} cities, {len(trade)} routes, {len(lenses)} lenses")

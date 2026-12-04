@@ -469,9 +469,9 @@ function openLeaderboard(sortKey = "science") {
 
 function openAlmanac() {
   openModal(`
-    <h2>📜 典籍 · 数据口径、开源署名与方法说明（v1.0）</h2>
-    <p>本项目致敬并套用 <b>Andrej Karpathy</b> 开源的 <a href="https://karpathy.ai/usaciv/" target="_blank" rel="noopener" style="color:var(--gold)">usaciv</a>（<a href="USACIV_LICENSE.txt" target="_blank" rel="noopener" style="color:var(--accent)">MIT License</a>，原版源码包：<a href="https://karpathy.ai/usaciv/usaciv-source.zip" target="_blank" rel="noopener" style="color:var(--accent)">usaciv-source.zip</a>）的方法论与六边形网格架构：采用中国标准等积圆锥投影（CGCS2000 Albers，25°N/47°N，105°E）与 26 km 六边形网格，将真实地理、原料绿电禀赋与中国合成生物学产业数据融合为双模交互地图。</p>
-    <h3>数据规模（v1.0 · 截至 2026 年 12 月）</h3>
+    <h2>📜 典籍 · 数据口径、开源署名与方法说明（v1.1 · 十五五规划扩充版）</h2>
+    <p>本项目致敬并套用 <b>Andrej Karpathy</b> 开源的 <a href="https://karpathy.ai/usaciv/" target="_blank" rel="noopener" style="color:var(--gold)">usaciv</a>（<a href="USACIV_LICENSE.txt" target="_blank" rel="noopener" style="color:var(--accent)">MIT License</a>，原版源码包：<a href="https://karpathy.ai/usaciv/usaciv-source.zip" target="_blank" rel="noopener" style="color:var(--accent)">usaciv-source.zip</a>）的方法论与六边形网格架构：采用中国标准等积圆锥投影（CGCS2000 Albers，25°N/47°N，105°E）与 26 km 六边形网格，结合四部门 2026 年末最新印发的<b>《生物制造产业发展“十五五”规划》（工信部联规〔2026〕227号）</b>重点赛道，将真实地理、原料绿电禀赋与中国合成生物学产业数据融合为双模交互地图。</p>
+    <h3>数据规模（v1.1 · 截至 2026 年 12 月）</h3>
     <ul>
       <li><b>企业名录</b>：${data.companies.length} 家（纯正原生 ${data.nation.yields.core_native.companies} 家 / 全产业链 ${data.nation.yields.full_chain.companies} 家 / 广义生物经济 ${data.nation.yields.broad_bioeconomy.companies} 家），覆盖中国大陆、香港、澳门、台湾。</li>
       <li><b>科研奇观与中试要塞</b>：${data.nation.counts.wonders} 处国家级科研平台与重点实验室、${data.nation.counts.forts} 个工信部/区域中试平台、${data.nation.counts.parks} 个产业园。</li>
@@ -482,7 +482,7 @@ function openAlmanac() {
       <li><b>缺失即为空（null）</b>：未知的产能或市值保留为空值，从不用 0 替代。</li>
       <li><b>未上市企业资本为估算</b>：依据已披露融资轮次区间估算，详情面板中明确标注“(估算)”。</li>
       <li><b>地表覆盖为示意</b>：自然底图植被/荒漠/雪山由 ETOPO1 海拔起伏与经纬度规则生成，后续版本可接入真实遥感土地覆盖栅格。</li>
-      <li><b>名录持续扩充</b>：当前 v1.0 包含 82 家核心与代表企业，支持直接向 <code>data/raw/companies.json</code> 追加记录并运行 <code>python3 pipeline/build.py</code> 增量重建。</li>
+      <li><b>名录持续扩充</b>：当前 v1.1 已对标《生物制造产业发展“十五五”规划》扩充至 ${data.companies.length} 家企业（新增一碳非粮、AI+生物制造、无细胞合成、植物底盘、高端生物反应器/分离装备、细胞培养肉与生物农业代表机构），支持直接向 <code>data/raw/companies.json</code> 追加记录并运行 <code>python3 pipeline/build.py</code> 增量重建。</li>
     </ul>
     <h3>原作者致谢、开源许可与数据来源</h3>
     <p>本项目的 <code>web/js/hex.js</code> 与 <code>pipeline/geo.py</code> 中的等积六边形网格数学实现改编自 <b>Copyright (c) 2026 Andrej Karpathy (usaciv, MIT License)</b>，完整原版许可文件随站附带于 <a href="USACIV_LICENSE.txt" target="_blank" rel="noopener" style="color:var(--accent)">USACIV_LICENSE.txt</a>。</p>

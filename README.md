@@ -1,19 +1,19 @@
-# 中国合成生物学地图 · China SynBio Civ (v1.0)
+# 中国合成生物学地图 · China SynBio Civ (v1.1)
 
 **在线体验（Live）**：[https://hahajinjiaodawang.github.io/china-synbio-civ/](https://hahajinjiaodawang.github.io/china-synbio-civ/)  
-**开源仓库**：[https://github.com/hahajinjiaodawang/china-synbio-civ](https://github.com/hahajinjiaodawang/china-synbio-civ) · **正式版本**：[v1.0.0](https://github.com/hahajinjiaodawang/china-synbio-civ/releases/tag/v1.0.0)
+**开源仓库**：[https://github.com/hahajinjiaodawang/china-synbio-civ](https://github.com/hahajinjiaodawang/china-synbio-civ) · **最新版本**：[v1.1.0](https://github.com/hahajinjiaodawang/china-synbio-civ/releases/tag/v1.1.0)（对标《生物制造产业发展“十五五”规划》扩充版）
 
-基于 **Andrej Karpathy** 开源项目 **[usaciv](https://karpathy.ai/usaciv/)**（MIT License）的方法论与六边形网格架构，将中国境内（含大陆 31 省市区、香港、澳门、台湾省及南海诸岛附图）截至 2026 年 12 月的合成生物学与生物制造产业数据可视化为一座可交互的 4X 策略地图。
+基于 **Andrej Karpathy** 开源项目 **[usaciv](https://karpathy.ai/usaciv/)**（MIT License）的方法论与六边形网格架构，结合四部门联合印发的 **《生物制造产业发展“十五五”规划》（工信部联规〔2026〕227号）** 重点赛道，将中国境内（含大陆 31 省市区、香港、澳门、台湾省及南海诸岛附图）截至 2026 年 12 月的合成生物学与生物制造产业数据可视化为一座可交互的 4X 策略地图。
 
-## 核心特性（v1.0）
+## 核心特性（v1.1）
 
 - **等积六边形地理与地形底座**：采用中国标准等积圆锥投影（CGCS2000 Albers，`25°N / 47°N`，`105°E`）与 26 km 六边形网格（`116 × 114`，中国陆地 5,536 格），融合 NOAA ETOPO1 高程、Natural Earth 水系湖泊与右下角南海诸岛规范附图。
 - **双模术语一键切换**：支持在 **「🎮 文明战棋术语」**（科技 / 金币 / 生产力 / 粮草 / 声望 / 奇观 / 工程要塞 / 研产商路）与 **「📊 真实产业指标」** 之间随时切换。
 - **三档产业收录口径实时过滤**：
-  - `纯正原生`（31 家原生合成生物初创与独角兽）
-  - `全产业链`（67 家，叠加生物制造与发酵上市龙头）
-  - `广义生物经济`（82 家，叠加测序/基因合成/自动化/CDMO/下游应用巨头）
-- **跨省「研产商路」飞地连线**：收录 57 条研发总部 ➔ 异地规模化发酵基地实证连线（47 条跨省），直观呈现中国生物制造**“北料南研、东研西产”**的地缘格局。
+  - `纯正原生`（56 家原生合成生物初创与独角兽，覆盖一碳非粮、AI+生物制造、无细胞合成、植物底盘、HMOs、细胞培养肉、精准育种等“十五五”重点方向）
+  - `全产业链`（99 家，叠加生物制造与发酵上市龙头）
+  - `广义生物经济`（121 家，叠加高性能生物反应器、色谱分离纯化、测序/基因合成、自动化/CDMO 与下游应用巨头）
+- **跨省「研产商路」飞地连线**：收录 72 条研发总部 ➔ 异地规模化发酵/制造基地实证连线（60 条跨省），直观呈现中国生物制造**“北料南研、东研西产”**的地缘格局。
 - **13 个专题热力透镜**：覆盖企业密度、资本规模、主导细分赛道（区位商分类筛选）、商业发酵产能、中试放大能力、科研平台密度、糖源原料禀赋、大工业电价、绿电成本优势、化工园区配套、专项基金规模、省域角色定位与海拔地势。
 - **零构建依赖纯静态前端**：原生 ES Modules + HTML5 Canvas 2D，直接托管至 GitHub Pages 即可全球访问。
 
