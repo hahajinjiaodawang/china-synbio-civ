@@ -14,7 +14,7 @@ const QUICK_LENSES = ["density", "capital", "track", "capacity", "feedstock", "p
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const fmtNum = (v, unit = "") => (v == null ? "—" : `${Number(v).toLocaleString("zh-CN", { maximumFractionDigits: 1 })}${unit ? " " + unit : ""}`);
 
-const DATA_VER = "1.1.1";
+const DATA_VER = "1.1.2";
 
 async function loadAll() {
   const names = ["world", "inset", "cities", "provinces", "companies", "sites", "trade", "nation", "lenses", "sources"];
@@ -505,6 +505,7 @@ function setupSearch() {
     ...data.companies.map((c) => ({ kind: "company", name: c.name, alt: `${c.listed_ticker || ""} ${c.full_name}`, sub: `${c.hq_city} · 企业`, ref: c })),
     ...data.sites.wonders.map((w) => ({ kind: "wonder", name: w.name, alt: w.short, sub: `${w.city} · 科研奇观`, ref: w })),
     ...data.sites.forts.map((f) => ({ kind: "fort", name: f.name, alt: f.short, sub: `${f.city} · 中试平台`, ref: f })),
+    ...data.sites.parks.map((p) => ({ kind: "park", name: p.name, alt: p.short, sub: `${p.city} · 产业园`, ref: p })),
   ];
 
   inp.oninput = () => {
@@ -525,7 +526,7 @@ function setupSearch() {
         } else if (h.kind === "company") {
           const c = data.cities.find((ci) => ci.hq.includes(h.ref.id));
           if (c) selectCity(c, true);
-        } else if (h.kind === "wonder" || h.kind === "fort") {
+        } else if (h.kind === "wonder" || h.kind === "fort" || h.kind === "park") {
           cam.flyTo(h.ref.x, h.ref.y, 0.85);
           selectSite(h.kind, h.ref);
         }

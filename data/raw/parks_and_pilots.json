@@ -814,5 +814,62 @@
     ],
     "highlights": "凯赛生物西北核心量产基地，依托北疆玉米原料与能源成本优势，大规模工业化生产生物法长链二元酸、生物基戊二胺及泰纶生物基聚酰胺",
     "source_tag": "凯赛生物公告 / 新疆乌苏园区披露"
+  },
+  {
+    "id": "hlj-suihua-xiangyu-park",
+    "name": "绥化象屿金谷生化产业园",
+    "short": "绥化象屿生化产业园",
+    "type": "ferment_heartland_park",
+    "level": "世界500强象屿生化核心百亿级产业园",
+    "city": "绥化",
+    "province": "黑龙江",
+    "district": "绥化经开区（象屿金谷生化产业园）",
+    "lon": 126.969,
+    "lat": 46.654,
+    "max_reactor_kl": 500.0,
+    "focus_tracks": [
+      "amino_ferment_zone",
+      "biomaterial_forge"
+    ],
+    "highlights": "总投资55亿元、规划208万㎡、年加工玉米165万吨/仓储120万吨，主产淀粉、结晶糖、苏氨酸、色氨酸及低含量缬氨酸；配套蒸汽780t/h、供电112MW/h、污水22000t/d、碳容量150万t/a，已入驻绥化柏尊玉米开发等企业",
+    "source_tag": "黑龙江金象生化有限责任公司官方简介PDF"
+  },
+  {
+    "id": "hlj-fujin-xiangyu-park",
+    "name": "富锦象屿金谷生化产业园",
+    "short": "富锦象屿生化产业园",
+    "type": "ferment_heartland_park",
+    "level": "黑龙江东部黄金玉米带生物制造园区",
+    "city": "佳木斯(富锦)",
+    "province": "黑龙江",
+    "district": "富锦市象屿金谷生化产业园",
+    "lon": 132.037,
+    "lat": 47.251,
+    "max_reactor_kl": 300.0,
+    "focus_tracks": [
+      "amino_ferment_zone",
+      "biomaterial_forge"
+    ],
+    "highlights": "总投资9亿元、规划54万㎡、年加工玉米87万吨/仓储500万吨；配套蒸汽300t/h、供电30MW/h、污水4000t/d、碳容量45万t/a，已入驻大连医诺生物、江苏省奥谷生物等合成生物与营养原料客户",
+    "source_tag": "黑龙江金象生化有限责任公司官方简介PDF"
+  },
+  {
+    "id": "hlj-beian-xiangyu-park",
+    "name": "北安象屿金谷生化产业园",
+    "short": "北安象屿生化产业园",
+    "type": "ferment_heartland_park",
+    "level": "黑河北部玉米深加工与生物发酵园区",
+    "city": "黑河(北安)",
+    "province": "黑龙江",
+    "district": "北安市象屿金谷生化产业园",
+    "lon": 126.509,
+    "lat": 48.245,
+    "max_reactor_kl": 300.0,
+    "focus_tracks": [
+      "amino_ferment_zone",
+      "biomaterial_forge"
+    ],
+    "highlights": "总投资10亿元、规划23万㎡、年加工玉米100万吨/仓储100万吨；配套蒸汽260t/h、供电30MW/h、污水4000t/d、碳容量37万t/a，已入驻黑龙江天屿生物、江苏龙骏生物等下游生物制造企业",
+    "source_tag": "黑龙江金象生化有限责任公司官方简介PDF"
   }
 ]
